@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAB 18 聲音顯微鏡：頻譜圖 Spectrogram｜CAVEDU Music Playground</title>
+<meta name="description" content="麥克風或音訊檔案即時頻譜圖：時間、頻率、音量三維一張圖，FFT 大小與解析度取捨。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#0369a1 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">DSP</span>
+<h1>聲音顯微鏡：看見聲音</h1><p>吹口哨、拍手、唱一個音——頻譜圖把聲音的成分攤開給你看。</p>
+<div class="chips"><span class="chip">建議時間：15 分鐘</span><span class="chip">需要麥克風或音訊檔案</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="320" aria-label="即時頻譜圖"></canvas>
+<div><button class="playbtn" id="micBtn" type="button">🎙 開啟麥克風</button>
+<button class="playbtn" id="demoBtn" type="button">▶ 示範：掃頻＋旋律</button>
+<label class="playbtn" style="display:inline-block">📁 載入音訊檔案<input type="file" id="file" accept="audio/*" style="display:none"></label></div>
+<div class="controls">
+<div class="ctl"><label for="fft">FFT 大小</label><select id="fft">
+<option value="512">512（時間細、頻率粗）</option>
+<option value="1024">1024</option>
+<option value="2048" selected>2048（均衡）</option>
+<option value="4096">4096（頻率細、時間糊）</option></select></div>
+<div class="ctl"><label for="scale">頻率軸</label><select id="scale">
+<option value="log" selected>對數（接近聽覺）</option><option value="lin">線性</option></select></div>
+</div>
+<p class="hint">任務：吹口哨看一條亮線、拍手看一根直條、唱「啊」看諧波階梯。麥克風聲音不會從喇叭播出，沒有回授問題。</p>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+</section>
+<div class="mis"><b>先打破誤解：</b>頻譜圖只是把音量畫出來。它同時顯示時間、頻率、強度三件事，是語音與音樂分析的基本工具。</div>
+<div class="takeaway">核心重點：FFT 把聲音切成頻率成分；FFT 越大頻率越細、時間越糊，這是測不準式的取捨，沒有免費的解析度。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">頻率解析度 Δf = 取樣率 / FFT 大小　，　時間窗長 = FFT 大小 / 取樣率</div>
+<ul><li>取樣率 48000 Hz、FFT 2048：Δf ≈ 23.4 Hz，時間窗約 42.7 ms</li>
+<li>FFT 4096：Δf ≈ 11.7 Hz，但拍手這種瞬間聲音會被抹糊</li>
+<li>對數頻率軸把低頻拉開，比較接近人耳的音高感知</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>FFT 2048 時，440 Hz 的 A 音亮線位置精確到約 ±12 Hz。切到 512，亮線變粗但跟得上快速變化。</div>
+<p><b>原理與提出者：</b>頻譜圖（spectrogram）由 Ralph Potter 等人在 1940 年代貝爾實驗室發展用於語音研究；FFT 快速演算法由 Cooley &amp; Tukey 1965 年發表，讓即時頻譜變得可行。麥克風音訊只在本機處理，不上傳。</p></section>
+<details class="fold"><summary>教師提問</summary><p>拍手和吹口哨在頻譜圖上形狀為什麼完全不同？哪個 FFT 大小適合看哪一種？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩頻譜圖 lab，可調 FFT 大小與頻率軸。請解釋 spectrogram 的三個維度、時間-頻率解析度取捨，以及它在語音辨識的用途。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards"><section class="smallcard"><h3><a href="fourier-harmonics.html">傅立葉：諧波疊加</a></h3><p>頻譜圖背後的數學。</p></section><section class="smallcard"><h3><a href="voice-changer.html">變聲器</a></h3><p>加工前先看見聲音。</p></section><section class="smallcard"><h3><a href="missing-fundamental.html">缺失基頻</a></h3><p>頻譜裡沒有、耳朵卻聽到。</p></section></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜音量先調小，右上角有主音量與緊急停止。</footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script src="../assets/audio.js?v=2"></script>
+<script>
+
+var stream=null,analyser=null,raf=null,fileSrc=null;
+function setupAnalyser(){var a=ac();analyser=a.createAnalyser();
+ analyser.fftSize=parseInt(sv("fft"));analyser.smoothingTimeConstant=0.55;return analyser}
+function drawLoop(){if(raf)cancelAnimationFrame(raf);
+ var W=cv.width,H=cv.height;
+ function frame(){if(!analyser)return;
+  var bins=analyser.frequencyBinCount,data=new Uint8Array(bins);
+  analyser.getByteFrequencyData(data);
+  ctx.drawImage(cv,-2,0);
+  var sr=ac().sampleRate,log=sv("scale")==="log";
+  for(var y=0;y<H;y++){var frac=1-y/H,freq;
+   if(log)freq=40*Math.pow(12000/40,frac);else freq=frac*12000;
+   var bin=Math.min(bins-1,Math.round(freq/(sr/2)*bins));
+   var val=data[bin]/255;
+   ctx.fillStyle="hsl("+(265-val*265)+",90%,"+(8+val*55)+"%)";
+   ctx.fillRect(W-2,y,2,1)}
+  var peak=0,peakVal=0;
+  for(var i=2;i<bins;i++)if(data[i]>peakVal){peakVal=data[i];peak=i}
+  var peakHz=peak/(bins)*sr/2;
+  if(peakVal>40)metrics([["最強頻率",Math.round(peakHz)+" Hz"],["接近音高",freqNote(peakHz)],
+   ["FFT",sv("fft")],["Δf 解析度",fmt(sr/parseInt(sv("fft")),1)+" Hz"]]);
+  raf=requestAnimationFrame(frame)}
+ frame()}
+function idle(){clear();ctx.fillStyle="#150a2e";ctx.fillRect(0,0,cv.width,cv.height);
+ txt("頻譜圖會從右往左捲動：橫軸時間、縱軸頻率、亮度是強度",360,160,"#ddd0fb","center",16);
+ metrics([["FFT",sv("fft")],["頻率軸",sv("scale")==="log"?"對數":"線性"],["狀態","待機"],["麥克風",stream?"開啟中":"未開啟"]]);
+ verdict("開麥克風吹口哨，或按示範掃頻，看亮線怎麼移動。")}
+function update(){if(analyser)analyser.fftSize=parseInt(sv("fft"));else idle()}
+function stopAll(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+ if(fileSrc){try{fileSrc.stop()}catch(e){}fileSrc=null}
+ if(raf)cancelAnimationFrame(raf);raf=null;analyser=null;
+ var b=document.getElementById("micBtn");if(b)b.textContent="🎙 開啟麥克風";idle()}
+document.getElementById("micBtn").addEventListener("click",function(){
+ if(stream){stopAll();return}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}})
+ .then(function(s){stream=s;var a=ac(),src=a.createMediaStreamSource(s);
+  src.connect(setupAnalyser());idle();drawLoop();
+  document.getElementById("micBtn").textContent="⏹ 關閉麥克風";
+  verdict("麥克風開啟：吹口哨、拍手、唱一個長音，看頻譜形狀差別。")})
+ .catch(function(e){verdict("麥克風權限被拒（"+e.name+"）。可用示範掃頻或載入音訊檔案。","bad")})});
+document.getElementById("demoBtn").addEventListener("click",function(){
+ var a=ac(),g=a.createGain();g.gain.value=0.5;
+ g.connect(setupAnalyser());g.connect(masterOut());idle();drawLoop();
+ var o=a.createOscillator();o.type="sine";
+ o.frequency.setValueAtTime(120,a.currentTime);
+ o.frequency.exponentialRampToValueAtTime(6000,a.currentTime+3);
+ o.frequency.exponentialRampToValueAtTime(220,a.currentTime+4.5);
+ var og=a.createGain();og.gain.value=0.35;o.connect(og);og.connect(g);
+ o.start();o.stop(a.currentTime+4.6);fileSrc=o;
+ verdict("掃頻 120→6000 Hz：亮線往上爬，對數軸上爬得均勻、線性軸上前段擠在一起。")});
+document.getElementById("file").addEventListener("change",function(e){
+ var f=e.target.files[0];if(!f)return;
+ f.arrayBuffer().then(function(buf){return ac().decodeAudioData(buf)})
+ .then(function(audio){var a=ac();fileSrc=a.createBufferSource();fileSrc.buffer=audio;
+  fileSrc.connect(setupAnalyser());fileSrc.connect(masterOut());
+  idle();drawLoop();fileSrc.start();
+  verdict("播放檔案「"+f.name+"」並顯示頻譜圖。")})
+ .catch(function(){verdict("這個檔案解碼失敗，換一個常見格式（mp3/wav/m4a）試試。","bad")})});
+registerStop(stopAll);
+
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

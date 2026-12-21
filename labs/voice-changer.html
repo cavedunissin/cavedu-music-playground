@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAB 14 變聲器：機器人、回聲與音高｜CAVEDU Music Playground</title>
+<meta name="description" content="麥克風即時變聲：環形調變機器人聲、回聲、電話音；錄一段再變速變調，誠實區分真音高位移。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#be185d 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">DSP</span>
+<h1>變聲器：你的聲音，加工一下</h1><p>開麥克風說話，聽機器人聲與回聲。監聽預設關閉，避免喇叭回授尖叫。</p>
+<div class="chips"><span class="chip">建議時間：15 分鐘</span><span class="chip">強烈建議戴耳機</span><span class="chip">需要麥克風權限</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="260" aria-label="即時波形"></canvas>
+<div><button class="playbtn" id="micBtn" type="button">🎙 開啟麥克風</button>
+<button class="playbtn" id="demoBtn" type="button">▶ 用示範旋律試效果（免麥克風）</button>
+<button class="playbtn" id="recBtn" type="button">⏺ 錄 3 秒再變調播放</button></div>
+<div class="controls">
+<div class="ctl"><label for="effect">即時效果</label><select id="effect">
+<option value="robot" selected>機器人（環形調變 30 Hz）</option>
+<option value="echo">回聲（延遲 250 ms）</option>
+<option value="phone">電話音（帶通濾波）</option>
+<option value="none">原音（無效果）</option></select></div>
+<div class="ctl"><label for="monitor">監聽自己（戴耳機才開）</label><select id="monitor">
+<option value="off" selected>關閉（安全預設）</option><option value="on">開啟監聽</option></select></div>
+<div class="ctl"><label for="rate">錄音變速變調<output id="rate-val"></output></label><input type="range" id="rate" min="0.5" max="1.5" step="0.05" value="0.75" data-unit=" 倍速"></div>
+</div>
+<p class="hint">沒戴耳機請勿開監聽：喇叭聲音進麥克風會形成回授尖叫。錄音變調用的是播放速度，音高和速度一起變——這不是專業的音高位移，頁面下方有說明。</p>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+</section>
+<div class="mis"><b>先打破誤解：</b>變聲就是把音高拉高拉低。機器人聲其實是環形調變，電話音是濾波，變速變調和真音高位移是兩回事。</div>
+<div class="takeaway">核心重點：聲音加工有三招：調變（機器人）、延遲（回聲）、濾波（電話音）；音高位移要另外處理，變速只是近似。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">環形調變輸出頻率 = f ± f_c　，　回聲 y(t) = x(t) + 0.35·x(t − 0.25)</div>
+<ul><li>機器人：聲音乘上 30 Hz 正弦波，每個頻率成分裂成 f±30，諧波關係被打亂所以不像人聲</li>
+<li>電話音：只留 300–3400 Hz 帶通，低頻高頻都切掉</li>
+<li>錄音變速 0.75 倍：音高降約 5 半音、長度變 1.33 倍——速度跟著變，這是誠實的限制</li>
+<li>真音高位移（不變速度）需要 PSOLA/相位聲碼器等演算法，本頁不冒充</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>錄 3 秒、0.75 倍速播放約 4 秒，聲音變低沉。拉到 1.5 倍變花栗鼠聲。</div>
+<p><b>原理與提出者：</b>環形調變器由 Harald Bode 等人在 1930–60 年代發展於電子音樂；回聲與延遲是錄音室基本效果。麥克風音訊只在本機瀏覽器處理，不上傳。</p></section>
+<details class="fold"><summary>教師提問</summary><p>機器人聲為什麼聽不出原來的音高？環形調變對諧波列做了什麼？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩變聲器 lab（環形調變、回聲、帶通、變速變調）。請解釋這些效果的訊號原理，並說明真音高位移（PSOLA/phase vocoder）和變速的差別。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards"><section class="smallcard"><h3><a href="synthesizer.html">合成器：波形＋濾波＋ADSR</a></h3><p>濾波器同一個家族。</p></section><section class="smallcard"><h3><a href="spatial-audio.html">空間音效</a></h3><p>回聲與殘響的進階版。</p></section><section class="smallcard"><h3><a href="spectrogram.html">聲音顯微鏡：頻譜圖</a></h3><p>看見你的聲音長什麼樣。</p></section></div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜音量先調小，右上角有主音量與緊急停止。</footer>
+</main>
+<script src="../assets/lab.js?v=2"></script>
+<script src="../assets/audio.js?v=2"></script>
+<script>
+
+var stream=null,srcNode=null,analyser=null,chainOut=null,monitorGain=null,raf=null,recorder=null,chunks=[],demoNodes=[];
+function buildChain(input){var a=ac();try{input.disconnect()}catch(e){}if(chainOut)try{chainOut.disconnect()}catch(e){}if(monitorGain)try{monitorGain.disconnect()}catch(e){}analyser=a.createAnalyser();analyser.fftSize=2048;
+ input.connect(analyser);
+ var out=a.createGain();chainOut=out;
+ var fx=sv("effect");
+ if(fx==="robot"){var ring=a.createGain();ring.gain.value=0;
+  var osc=a.createOscillator();osc.frequency.value=30;
+  var og=a.createGain();og.gain.value=1;osc.connect(og);og.connect(ring.gain);osc.start();
+  demoNodes.push(osc);analyser.connect(ring);ring.connect(out)}
+ else if(fx==="echo"){analyser.connect(out);
+  var d=a.createDelay(1);d.delayTime.value=0.25;var fb=a.createGain();fb.gain.value=0.35;
+  var wet=a.createGain();wet.gain.value=0.5;
+  analyser.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(out)}
+ else if(fx==="phone"){var bp=a.createBiquadFilter();bp.type="bandpass";
+  bp.frequency.value=1200;bp.Q.value=0.6;analyser.connect(bp);bp.connect(out)}
+ else analyser.connect(out);
+ monitorGain=a.createGain();monitorGain.gain.value=sv("monitor")==="on"?0.9:0;
+ out.connect(monitorGain);monitorGain.connect(masterOut());
+ drawWave()}
+function drawWave(){if(raf)cancelAnimationFrame(raf);
+ function frame(){if(!analyser)return;var data=new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(data);clear();line(40,130,680,130,"#c9b8ec",1.5);
+  ctx.strokeStyle="#be185d";ctx.lineWidth=2.5;ctx.beginPath();
+  for(var i=0;i<data.length;i+=4){var x=40+640*i/data.length,y=130+(data[i]-128)/128*100;
+   i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke();
+  txt(stream?"麥克風即時波形（監聽"+(sv("monitor")==="on"?"開啟，戴耳機！":"關閉")+"）":"示範旋律波形",360,36,"#9d174d","center",15);
+  raf=requestAnimationFrame(frame)}
+ frame()}
+function update(){metrics([["效果",document.getElementById("effect").selectedOptions[0].textContent],
+ ["監聽",sv("monitor")==="on"?"開啟":"關閉（安全）"],["麥克風",stream?"開啟中":"未開啟"],
+ ["錄音變速",v("rate")+" 倍"]]);
+ if(!analyser){clear();txt("按「開啟麥克風」或「示範旋律」，波形會出現在這裡",360,130,"#6f6259","center",16)}
+ verdict(sv("monitor")==="on"?"監聽開啟中：請戴耳機，喇叭外放會回授尖叫。":"監聽關閉是安全預設。戴耳機後可開啟，即時聽變聲效果。",
+  sv("monitor")==="on"?"warn":"")}
+function stopMic(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+ if(raf)cancelAnimationFrame(raf);raf=null;analyser=null;
+ demoNodes.forEach(function(n){try{n.stop()}catch(e){}});demoNodes=[];
+ var b=document.getElementById("micBtn");if(b)b.textContent="🎙 開啟麥克風";update()}
+document.getElementById("micBtn").addEventListener("click",function(){
+ if(stream){stopMic();return}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})
+ .then(function(s){stream=s;var a=ac();srcNode=a.createMediaStreamSource(s);buildChain(srcNode);
+  document.getElementById("micBtn").textContent="⏹ 關閉麥克風";update()})
+ .catch(function(e){verdict("麥克風權限被拒或裝置不可用（"+e.name+"）。可以先用示範旋律試效果。","bad")})});
+document.getElementById("demoBtn").addEventListener("click",function(){
+ var a=ac(),g=a.createGain();g.gain.value=0.9;buildChain(g);
+ monitorGain.gain.value=0.9;
+ [57,60,64,69,64,60].forEach(function(m,i){
+  var o=a.createOscillator();o.type="sawtooth";o.frequency.value=midiHz(m);
+  var og=a.createGain(),t=a.currentTime+0.05+i*0.42;
+  og.gain.setValueAtTime(0.0001,t);og.gain.exponentialRampToValueAtTime(0.25,t+0.03);
+  og.gain.exponentialRampToValueAtTime(0.0001,t+0.4);
+  o.connect(og);og.connect(g);o.start(t);o.stop(t+0.45);demoNodes.push(o)});
+ verdict("示範旋律經過「"+document.getElementById("effect").selectedOptions[0].textContent+"」效果播放中。換效果再按一次比較。")});
+document.getElementById("recBtn").addEventListener("click",function(){
+ if(!stream){verdict("先開啟麥克風，才能錄 3 秒變調播放。","warn");return}
+ chunks=[];recorder=new MediaRecorder(stream);
+ recorder.ondataavailable=function(e){chunks.push(e.data)};
+ recorder.onstop=function(){var blob=new Blob(chunks,{type:recorder.mimeType});
+  blob.arrayBuffer().then(function(buf){return ac().decodeAudioData(buf)})
+  .then(function(audio){var a=ac(),src=a.createBufferSource();src.buffer=audio;
+   src.playbackRate.value=v("rate");src.connect(masterOut());src.start();
+   verdict("以 "+v("rate")+" 倍速播放錄音：音高與速度一起變（誠實標示，非真音高位移）。")})};
+ recorder.start();verdict("錄音中…說句話，3 秒後自動變調播放。");
+ setTimeout(function(){if(recorder&&recorder.state==="recording")recorder.stop()},3000)});
+document.getElementById("effect").addEventListener("change",function(){
+ if(srcNode&&stream)buildChain(srcNode);update()});
+document.getElementById("monitor").addEventListener("change",function(){
+ if(monitorGain)monitorGain.gain.value=sv("monitor")==="on"?0.9:0;update()});
+registerStop(stopMic);
+
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

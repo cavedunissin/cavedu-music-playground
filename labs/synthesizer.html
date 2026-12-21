@@ -46,8 +46,8 @@
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Music Playground｜Web Audio 即時合成，音量先調小。</footer>
 </main>
-<script src="../assets/lab.js?v=1"></script>
-<script src="../assets/audio.js?v=1"></script>
+<script src="../assets/lab.js?v=2"></script>
+<script src="../assets/audio.js?v=2"></script>
 <script>
 function waveVal(type,x){x=x-Math.floor(x);
  if(type==="sine")return Math.sin(2*Math.PI*x);
@@ -98,7 +98,7 @@ function playNote(midi,when){var a=ac(),t=when||a.currentTime;
  g.gain.exponentialRampToValueAtTime(0.22,t+Math.max(0.01,atk));
  g.gain.setValueAtTime(0.22,t+Math.max(0.01,atk)+hold);
  g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.01,atk)+hold+rel);
- o.connect(flt);flt.connect(g);g.connect(a.destination);
+ o.connect(flt);flt.connect(g);g.connect(masterOut());
  o.start(t);o.stop(t+atk+hold+rel+0.1)}
 document.getElementById("play").addEventListener("click",function(){playNote(v("note"))});
 document.getElementById("melody").addEventListener("click",function(){var a=ac(),base=v("note");

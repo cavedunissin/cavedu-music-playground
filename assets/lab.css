@@ -246,3 +246,10 @@ footer{color:var(--muted);font-size:.88rem;border-top:1.5px solid var(--line);ma
 .labcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--shadow)}
 .labcard h3{margin:.3em 0;font-size:1.2rem}
 canvas{max-width:100%;height:auto}
+
+.audiobar{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:.85rem;font-weight:700;color:#ddd0fb}
+.audiobar input[type=range]{width:90px;accent-color:#ec4899}
+.audiobar button{background:#b91c1c;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:900;cursor:pointer;font-size:.85rem}
+.audiobar button:hover{background:#991b1b}
+@media(max-width:640px){.audiobar{margin-left:0}.audiobar input[type=range]{width:64px}}
+video.cam{width:100%;max-width:360px;border-radius:14px;border:1.5px solid var(--line);display:block;margin-top:10px;background:#111}

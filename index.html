@@ -2,9 +2,9 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CAVEDU Music Playground｜用耳朵做實驗</title>
-<meta name="description" content="9 個互動式音樂實驗室：合成器、鼓機、音階和弦、AI 作曲、空間音效、傅立葉諧波，加上五度協和、張力解決、耳蟲旋律三個聲音問題。瀏覽器打開就能玩，Web Audio 即時發聲。">
+<meta name="description" content="14 個互動式音樂實驗室：合成器、鼓機、音階和弦、AI 作曲、空間音效、傅立葉諧波，五度協和、張力解決、耳蟲、Shepard 無限上升、缺失基頻等聲音問題，加上變聲器、頻譜圖與空氣樂器。瀏覽器打開就能玩，Web Audio 即時發聲。">
 <meta property="og:title" content="CAVEDU Music Playground｜用耳朵做實驗">
-<meta property="og:description" content="9 個互動式音樂實驗室，瀏覽器打開就能玩。">
+<meta property="og:description" content="14 個互動式音樂實驗室，瀏覽器打開就能玩。">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff'%3E♪%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/lab.css"></head><body>
@@ -17,8 +17,8 @@
 <h1>聲音怎麼變成音樂？</h1>
 <p class="one">不講基礎聲波（那在 STEAM），這裡專心創作：合成、節奏、和弦、AI 作曲，戴上耳機調參數聽結果。</p>
 <div class="bignums">
-<div class="bignum"><b>9</b><span>互動 labs</span><small>合成・節奏・和聲・AI</small></div>
-<div class="bignum"><b>4</b><span>學習主線</span><small>音色／節奏和聲／聲音科技／聲音問題</small></div>
+<div class="bignum"><b>14</b><span>互動 labs</span><small>合成・節奏・和聲・AI・DSP</small></div>
+<div class="bignum"><b>6</b><span>學習主線</span><small>音色／節奏和聲／聲音科技／聲音問題／DSP／互動演奏</small></div>
 <div class="bignum"><b>0</b><span>帳號與安裝門檻</span><small>開瀏覽器就能玩</small></div>
 </div></section>
 
@@ -33,6 +33,11 @@
 <a class="labcard" href="labs/consonance-fifth.html"><span class="tag" style="background:#9333ea">聲音問題</span><h3>LAB 07 為什麼完全五度好聽？</h3><p>協和與不協和：頻率比、諧波重疊、拍頻。</p></a>
 <a class="labcard" href="labs/tension-resolution.html"><span class="tag" style="background:#be185d">聲音問題</span><h3>LAB 08 未解決和弦為什麼怪？</h3><p>屬七→主和弦的張力與解決，大調小調情緒差。</p></a>
 <a class="labcard" href="labs/earworm-melody.html"><span class="tag" style="background:#0f766e">聲音問題</span><h3>LAB 09 耳蟲旋律：為什麼甩不掉？</h3><p>重複、簡單輪廓、未完成感與律動感。</p></a>
+<a class="labcard" href="labs/shepard-tone.html"><span class="tag" style="background:#7e22ce">聲音問題</span><h3>LAB 10 Shepard Tone：永遠升不完</h3><p>聲音一直升高卻到不了頂，聽覺錯覺親手調。</p></a>
+<a class="labcard" href="labs/missing-fundamental.html"><span class="tag" style="background:#6d28d9">聲音問題</span><h3>LAB 11 缺失基頻：沒播放的音高</h3><p>拿掉基頻只播泛音，大腦自動補上音高。</p></a>
+<a class="labcard" href="labs/voice-changer.html"><span class="tag" style="background:#be185d">DSP</span><h3>LAB 14 變聲器</h3><p>麥克風即時機器人聲、回聲、電話音，監聽安全預設關閉。</p></a>
+<a class="labcard" href="labs/spectrogram.html"><span class="tag" style="background:#0369a1">DSP</span><h3>LAB 18 聲音顯微鏡：頻譜圖</h3><p>麥克風或檔案即時頻譜，FFT 解析度取捨。</p></a>
+<a class="labcard" href="labs/air-instrument.html"><span class="tag" style="background:#0e7490">互動演奏</span><h3>LAB 23 空氣樂器</h3><p>滑鼠或攝影機揮手演奏 Theremin，誠實標示追蹤方式。</p></a>
 </div>
 
 <section class="formulabox"><h2>和 STEAM 怎麼分工？</h2>
@@ -40,6 +45,7 @@
 
 <footer>CAVEDU Music Playground｜用耳朵做實驗。Web Audio 即時合成，離線可跑，建議戴耳機、音量先調小。</footer>
 </main>
-<script src="assets/lab.js?v=1"></script>
+<script src="assets/lab.js?v=2"></script>
+<script src="assets/audio.js?v=2"></script>
 <script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

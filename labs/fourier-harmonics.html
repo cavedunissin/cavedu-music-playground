@@ -41,8 +41,8 @@
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
 <footer>CAVEDU Music Playground｜Web Audio 即時合成，音量先調小。</footer>
 </main>
-<script src="../assets/lab.js?v=1"></script>
-<script src="../assets/audio.js?v=1"></script>
+<script src="../assets/lab.js?v=2"></script>
+<script src="../assets/audio.js?v=2"></script>
 <script>
 var F0=220,presetIdx=0;
 var PRESETS=[[100,50,33,25,20,17,14,13],[100,0,33,0,20,0,14,0],[100,0,0,0,0,0,0,0],[100,60,20,40,10,25,5,12]];
@@ -84,7 +84,7 @@ document.getElementById("play").addEventListener("click",function(){
  g.gain.exponentialRampToValueAtTime(0.5,t+0.03);
  g.gain.setValueAtTime(0.5,t+1.2);
  g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
- g.connect(a.destination);
+ g.connect(masterOut());
  A.forEach(function(amp,n){if(amp<0.01)return;
   var o=a.createOscillator();o.type="sine";o.frequency.value=F0*(n+1);
   var og=a.createGain();og.gain.value=amp*0.35;
