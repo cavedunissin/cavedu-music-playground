@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空間音效：左右、遠近、殘響｜CAVEDU Music Playground</title>
+<meta name="description" content="用 StereoPanner、距離衰減與 convolver 殘響，聽聲音怎麼定位。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#d97706 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">聲音科技</span>
+<h1>空間音效：左右、遠近、殘響</h1>
+<p>兩隻耳朵、兩個喇叭，怎麼騙大腦覺得聲音在左邊、很遠、或在浴室裡？</p>
+<div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">一定要戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="320" aria-label="聲源位置示意圖"></canvas>
+<div><button class="playbtn" id="play" type="button">▶ 播放測試旋律</button></div>
+<div class="controls">
+<div class="ctl"><label for="pan">左右位置 Pan<output id="pan-val"></output></label><input type="range" id="pan" min="-100" max="100" step="5" value="0" data-unit=" %"></div>
+<div class="ctl"><label for="dist">距離<output id="dist-val"></output></label><input type="range" id="dist" min="1" max="20" step="1" value="3" data-unit=" m"></div>
+<div class="ctl"><label for="reverb">殘響 Reverb<output id="reverb-val"></output></label><input type="range" id="reverb" min="0" max="100" step="5" value="20" data-unit=" %"></div>
+<div class="ctl"><label for="delay">回聲 Delay<output id="delay-val"></output></label><input type="range" id="delay" min="0" max="600" step="20" value="0" data-unit=" ms"></div>
+</div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">戴耳機，把 Pan 拉到最左再最右；然後距離拉到 20 m、殘響 80%，聽聲音退到大廳深處。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>立體聲只是左右音量不同。真實定位還靠兩耳時間差（ITD）、音色差（頭部遮蔽高頻）和殘響比例；本頁用簡化模型示意，標明是示意圖。</div>
+<div class="takeaway">核心重點：左右靠音量差（ILD）與時間差（ITD），遠近靠音量衰減與殘響比例，空間大小靠殘響拖尾長度。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">音量 ∝ 1 ÷ 距離²　，　ITD 最大約 0.7 ms　，　回聲延遲 = 2 × 距離 ÷ 343 m/s</div>
+<ul><li>距離加倍，聲壓約變 1/2、強度變 1/4（平方反比定律）</li><li>ITD（兩耳時間差）：聲音從正側面來，先到近耳約 0.7 ms，大腦靠這定位</li><li>ILD（兩耳音量差）：頭擋住高頻，遠耳聽到比較暗、比較小聲</li><li>殘響：牆面反射的密集回聲拖尾，拖越長空間越大；直達聲與殘響比例決定遠近感</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>距離 3 m 時相對音量約 1/9；拉到 20 m 只剩 1/400，約小 26 dB。Delay 設 300 ms，等於回聲從約 51 m 外的牆面彈回來（343×0.3÷2）。</div>
+<p><b>原理與提出者：</b>Alan Blumlein 1931 年申請立體聲專利，用兩支麥克風的音量差重建方向；現代遊戲與 VR 用 HRTF（頭部相關傳遞函數）把 ITD、ILD、耳廓濾波全算進去，兩顆耳機就能定位上下前後。本頁用 StereoPanner＋合成殘響做簡化示意。</p></section>
+<details class="fold"><summary>教師提問</summary><p>為什麼閉上眼睛也能指出聲音方向？前後方向為什麼最難分？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「空間音效」lab，可調 pan、距離、殘響、回聲延遲。請解釋 ITD、ILD、HRTF 如何讓兩顆耳機重建三維聲場，並說明遊戲引擎的空間音效還多了哪些計算。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="synthesizer.html">合成器</a></h3><p>先有音色，再把它放進空間裡。</p></section>
+<section class="smallcard"><h3><a href="drum-machine.html">鼓機</a></h3><p>把不同鼓聲 pan 到不同位置，混音就立體了。</p></section>
+<section class="smallcard"><h3><a href="https://cavedunissin.github.io/cavedu-steam-playground/sound-waves.html">STEAM：聲波</a></h3><p>聲速 343 m/s 與波的傳播，先看物理。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜位置圖為示意，戴耳機效果最好。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+function update(){var pan=v("pan")/100,dist=v("dist"),rev=v("reverb"),dly=v("delay");
+ clear();var cx=360,cy=250;
+ // 房間示意
+ rect(90,40,540,250,"#fbfaff","#c9b8ec");
+ txt("房間（俯視示意圖）",100,62,"#5b5170","left",13);
+ // 聽者
+ circ(cx,cy,16,"#1e1033");txt("你",cx,cy+5,"#fff","center",13);
+ circ(cx-20,cy,6,"#ec4899");circ(cx+20,cy,6,"#ec4899");
+ txt("左耳",cx-20,cy+28,"#5b5170","center",12);txt("右耳",cx+20,cy+28,"#5b5170","center",12);
+ // 聲源：pan 決定 x，dist 決定 y
+ var sx=cx+pan*240,sy=cy-30-(dist/20)*170;
+ ctx.strokeStyle="#f5c98a";ctx.setLineDash([5,5]);ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);
+ for(var i=1;i<=3;i++){ctx.strokeStyle="rgba(217,119,6,"+(0.5-i*0.13)+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(sx,sy,14+i*13*(0.5+rev/100),0,7);ctx.stroke()}
+ circ(sx,sy,14,"#d97706");txt("♪",sx,sy+6,"#fff","center",16);
+ txt("聲源 "+fmt(dist,0)+" m",sx,sy-34,"#92400e","center",14);
+ if(rev>=100&&dist>=20)txt("🦆 大廳深處的鴨子在唱歌",690,32,"#db2777","right",14);
+ var db=-20*Math.log10(dist);
+ metrics([["Pan",pan===0?"正中央":(pan<0?"左 ":"右 ")+fmt(Math.abs(pan*100),0)+" %"],
+  ["距離",fmt(dist,0)+" m"],["相對音量",fmt(db,1)+" dB"],
+  ["殘響",fmt(rev,0)+" %"],["回聲牆距",dly?fmt(343*dly/2000,0)+" m":"無"]]);
+ verdict(rev>=70&&dist>=12?"距離遠＋殘響大：直達聲弱、反射聲占多數，像在大廳深處聽演奏。":
+  Math.abs(pan)>=0.9?"Pan 拉滿，聲音貼在一隻耳朵。真實世界很少全偏一邊，混音通常只偏一點。":
+  dly>=300?"回聲延遲 "+fmt(dly,0)+" ms，已經能聽出分開的回音，像山谷或體育館。":
+  "試著組合：Pan 左 60%、距離 15 m、殘響 70%，聽聲源退到左後方大廳。")}
+function impulse(dur,decay){var a=ac(),rate=a.sampleRate,len=rate*dur;
+ var buf=a.createBuffer(2,len,rate);
+ for(var ch=0;ch<2;ch++){var d=buf.getChannelData(ch);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,decay)}
+ return buf}
+document.getElementById("play").addEventListener("click",function(){
+ var a=ac(),t=a.currentTime;
+ var panNode=a.createStereoPanner();panNode.pan.value=v("pan")/100;
+ var distGain=a.createGain();distGain.gain.value=Math.min(1,2.2/v("dist"));
+ var dry=a.createGain();dry.gain.value=1-v("reverb")/100*0.6;
+ var wet=a.createGain();wet.gain.value=v("reverb")/100*0.9;
+ var conv=a.createConvolver();conv.buffer=impulse(0.4+v("reverb")/100*2.6,2.2);
+ panNode.connect(distGain);distGain.connect(dry);dry.connect(a.destination);
+ distGain.connect(conv);conv.connect(wet);wet.connect(a.destination);
+ var dest=panNode;
+ if(v("delay")>0){var dly=a.createDelay(1);dly.delayTime.value=v("delay")/1000;
+  var fb=a.createGain();fb.gain.value=0.35;var dg=a.createGain();dg.gain.value=0.4;
+  panNode.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(dg);dg.connect(distGain)}
+ [60,64,67,72,67,64].forEach(function(m,i){
+  tone(midiHz(m),0.5,"triangle",0.3,t+i*0.34,dest)})});
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

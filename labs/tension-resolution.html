@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>未解決和弦為什麼怪？張力與解決｜CAVEDU Music Playground</title>
+<meta name="description" content="問題驅動：屬七和弦停住為什麼怪、接回主和弦為什麼舒服？大調小調感覺差異，心理聲學非定論。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#be185d 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">聲音問題</span>
+<h1>未解決和弦為什麼怪？</h1>
+<p>屬七和弦停在那裡，全身不對勁；接回主和弦，立刻舒服。音樂的情緒引擎就是張力與解決。</p>
+<div class="chips"><span class="chip">建議時間：15 分鐘</span><span class="chip">建議戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="300" aria-label="張力曲線畫面"></canvas>
+<div><button class="playbtn" id="unresolved" type="button">▶ 只彈屬七，停住不解決</button>
+<button class="playbtn" id="resolved" type="button">▶ 屬七 → 主和弦（解決）</button>
+<button class="playbtn" id="prog" type="button">▶ 經典進行 I–V–vi–IV</button></div>
+<div class="controls">
+<div class="ctl"><label for="mode">調式感覺</label><select id="mode">
+<option value="major" selected>大調（明亮）</option><option value="minor">小調（憂鬱）</option></select></div>
+<div class="ctl"><label for="wait">解決前等待<output id="wait-val"></output></label><input type="range" id="wait" min="0" max="3000" step="250" value="1000" data-unit=" ms"></div>
+</div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">先按「只彈屬七停住」，忍住那種懸空感；再按解決版，比較身體的反應。等待拉到 3000 ms，解決的爽感更強。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>未解決的怪是因為和弦本身難聽。屬七單獨聽其實不刺耳，怪的是「期待被吊著」——大腦預測下一步卻沒等到。以下為心理聲學與音樂認知的主流解釋，非定論，文化經驗影響很大。</div>
+<div class="takeaway">核心重點：屬七含三全音與導音，強烈指向主和弦；解決＝預測成真。大調/小調只差幾個半音，情緒色彩卻完全不同。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">C 大調：G7（G-B-D-F）→ C（C-E-G）　，　B→C、F→E 兩條半音趨向</div>
+<ul><li>導音 B 距主音 C 只差半音，強烈想往上解決</li><li>G7 裡 B 與 F 是三全音，張力核心，解決時分別往 C、E 靠攏</li><li>大調與小調：主和弦第三音差半音（E vs Eb），明亮/憂鬱分界</li><li>等待越久，預測落空越久，解決時的釋放感越強（示意，非精確量測）</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>大調、等待 1000 ms。G7 停 1 秒再接 C，B→C 與 F→E 兩條半音同時歸位。切到小調，進行變成 G7→Cm（C-Eb-G），解決了但帶著憂鬱——同樣解決、不同情緒。</div>
+<p><b>原理與提出者：</b>功能和聲理論由 Jean-Philippe Rameau 1722 年《和聲學》奠基，主（I）、屬（V）的張力關係成形；音樂期待的心理學由 Leonard Meyer《音樂的情緒與意義》（1956）與後續神經科學研究（預測編碼）發展。誠實標示：解釋框架，非定論。</p></section>
+<details class="fold"><summary>教師提問</summary><p>電影配樂怎麼用未解決和弦吊觀眾胃口？廣告歌的結尾為什麼一定要解決？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「張力與解決」lab，比較屬七停住與解決到主和弦、大調與小調。請解釋導音、三全音、功能和聲與音樂期待心理學，並說明大調明亮/小調憂鬱的證據與文化因素爭議。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="consonance-fifth.html">為什麼完全五度好聽？</a></h3><p>張力的來源：三全音為什麼不安。</p></section>
+<section class="smallcard"><h3><a href="chords-scales.html">音階與和弦</a></h3><p>大三小三只差半音，回去組裝。</p></section>
+<section class="smallcard"><h3><a href="earworm-melody.html">耳蟲旋律</a></h3><p>期待與重複，怎麼讓旋律黏住腦子。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜心理聲學解釋非定論，音量先調小。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+var animStart=0,animMode="idle";
+function drawCurve(progress,mode){clear();var Lx=60,Rx=680,top=50,bottom=240;
+ line(Lx,bottom,Rx,bottom,"#c9b8ec",2);line(Lx,top,Lx,bottom,"#c9b8ec",2);
+ txt("張力",Lx-8,top+4,"#5b5170","right",13);txt("時間 →",Rx,bottom+24,"#5b5170","right",13);
+ ctx.strokeStyle="#be185d";ctx.lineWidth=3.5;ctx.beginPath();
+ for(var i=0;i<=100;i++){var x=i/100,y;
+  if(mode==="unresolved")y=0.25+0.65*Math.min(1,x*3);
+  else if(mode==="resolved")y=x<0.55?0.25+0.65*Math.min(1,x*3):Math.max(0.12,0.9-(x-0.55)*2.2);
+  else y=0.2+0.25*Math.sin(x*Math.PI*2);
+  var px=Lx+(Rx-Lx)*x,py=bottom-(bottom-top)*y;
+  i?ctx.lineTo(px,py):ctx.moveTo(px,py)}
+ ctx.stroke();
+ var px2=Lx+(Rx-Lx)*Math.min(1,progress);
+ ctx.strokeStyle="#7c3aed";ctx.lineWidth=2;ctx.setLineDash([4,4]);
+ ctx.beginPath();ctx.moveTo(px2,top);ctx.lineTo(px2,bottom);ctx.stroke();ctx.setLineDash([]);
+ txt(mode==="unresolved"?"G7 停住：張力吊著不放":mode==="resolved"?"G7 → 主和弦：張力釋放":"張力曲線示意圖",
+  Lx,32,"#9d174d","left",15);
+ if(sv("mode")==="minor")txt("🦆 小調解決，鴨子也感傷",Rx,32,"#db2777","right",14)}
+function update(){drawCurve(0,animMode);
+ metrics([["調式",sv("mode")==="major"?"大調（明亮）":"小調（憂鬱）"],
+  ["屬七和弦","G7 = G+B+D+F"],
+  ["解決到",sv("mode")==="major"?"C = C+E+G":"Cm = C+Eb+G"],
+  ["等待",fmt(v("wait"),0)+" ms"]]);
+ verdict(sv("mode")==="minor"?"小調：主和弦第三音降半音（Eb），解決了仍帶憂鬱。先聽未解決，再聽解決對比。":
+  "先按「只彈屬七停住」感受懸空，再按解決版——差別就是音樂情緒的引擎。")}
+function chord(notes,when,dur){notes.forEach(function(m){
+ tone(midiHz(m),dur||1.8,"triangle",0.18,when)})}
+function animate(mode,durMs){animMode=mode;var t0=performance.now();
+ (function frame(now){var p=(now-t0)/durMs;drawCurve(p,mode);
+  if(p<1)requestAnimationFrame(frame)})(t0)}
+document.getElementById("unresolved").addEventListener("click",function(){
+ chord([55,59,62,65],ac().currentTime,2.6);animate("unresolved",2600);
+ verdict("G7 停住了……B 想去 C、F 想去 E，兩條半音趨向都被吊著，這就是「怪」。")});
+document.getElementById("resolved").addEventListener("click",function(){
+ var a=ac(),wait=v("wait")/1000;
+ chord([55,59,62,65],a.currentTime,wait+0.4);
+ var tonic=sv("mode")==="major"?[48,60,64,67]:[48,60,63,67];
+ chord(tonic,a.currentTime+wait,2.2);animate("resolved",(wait+2.2)*1000);
+ verdict("解決了：B→C、F→"+(sv("mode")==="major"?"E":"Eb")+"，預測成真，張力釋放。等待越久爽感越強。")});
+document.getElementById("prog").addEventListener("click",function(){
+ var a=ac(),minor=sv("mode")==="minor";
+ var prog=minor?[[57,60,64],[55,59,62],[53,57,60],[55,59,62,65]]:
+  [[60,64,67],[55,59,62],[57,60,64],[53,57,60]];
+ prog.forEach(function(c,i){chord(c,a.currentTime+i*0.9,1.1)});
+ animate("resolved",3600);
+ verdict(minor?"小調進行 i–V–VI–V：憂鬱但有推進感，結尾屬和弦又把張力吊起來。":
+  "I–V–vi–IV：流行歌最常見的四和弦，張力起伏剛剛好，所以聽不膩。")});
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

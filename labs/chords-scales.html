@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音階與和弦｜CAVEDU Music Playground</title>
+<meta name="description" content="大調、小調、五聲音階與大三、小三、屬七和弦，聽半音距離怎麼決定情緒。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#2563eb 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">和聲</span>
+<h1>音階與和弦</h1>
+<p>為什麼有些音排在一起就好聽？秘密在半音距離：音階是挑好的音，和弦是同時響的音。</p>
+<div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">建議戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="300" aria-label="鋼琴鍵盤畫面"></canvas>
+<div><button class="playbtn" id="playscale" type="button">▶ 彈音階（上行＋下行）</button>
+<button class="playbtn" id="playchord" type="button">▶ 彈和弦</button>
+<button class="playbtn" id="playarp" type="button">▶ 琶音</button></div>
+<div class="controls">
+<div class="ctl"><label for="root">根音</label><select id="root">
+<option value="60" selected>C</option><option value="62">D</option><option value="64">E</option>
+<option value="65">F</option><option value="67">G</option><option value="69">A</option><option value="71">B</option></select></div>
+<div class="ctl"><label for="scale">音階</label><select id="scale">
+<option value="major" selected>大調 major（明亮）</option><option value="minor">自然小調 minor（憂鬱）</option>
+<option value="penta">大調五聲音階（怎麼彈都好聽）</option><option value="blues">藍調音階 blues</option></select></div>
+<div class="ctl"><label for="chord">和弦</label><select id="chord">
+<option value="maj" selected>大三和弦（根+4+7）</option><option value="min">小三和弦（根+3+7）</option>
+<option value="7">屬七和弦（根+4+7+10）</option><option value="maj7">大七和弦（根+4+7+11）</option>
+<option value="dim">減三和弦（根+3+6，緊張）</option></select></div>
+</div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">根音固定 C，先聽大三和弦，再換小三——只差一個半音，情緒完全不同。然後把音階換成五聲，隨便彈都不出錯。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>好聽是天生的感覺、沒規則。半音距離有明確數學：頻率比越簡單（2:1 八度、3:2 五度），聽起來越和諧。</div>
+<div class="takeaway">核心重點：大調＝全全半全全全半的半音間隔；大三和弦與小三和弦只差中間那顆音 1 個半音（4 vs 3），明亮與憂鬱就分出來了。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">平均律：f = 440 × 2^(半音數/12)　，大調間隔 = 2-2-1-2-2-2-1</div>
+<ul><li>一個八度切成 12 個等比半音，每半音頻率乘 2^(1/12) ≈ 1.0595</li><li>大三和弦 = 根音、+4 半音（大三度）、+7 半音（完全五度）</li><li>小三和弦 = 根音、+3 半音（小三度）、+7 半音</li><li>五聲音階拿掉最容易撞音的第 4、7 級，所以怎麼彈都安全</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>C 大調 = C D E F G A B，頻率約 262、294、330、349、392、440、494 Hz。C 大三和弦 = C+E+G（262+330+392），E 降半音變 Eb 就是 C 小三和弦——只動一顆音。</div>
+<p><b>原理與提出者：</b>畢達哥拉斯學派（約西元前 6 世紀）發現弦長比 2:1、3:2、4:3 對應八度、五度、四度，音樂與數學第一次相遇；明朝朱載堉 1584 年算出十二平均律的精確數值，是世界上最早的平均律計算，讓鋼琴能自由轉調。</p></section>
+<details class="fold"><summary>教師提問</summary><p>為什麼五聲音階隨便彈都好聽？兒歌和民謠為什麼常用它？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「音階與和弦」lab，可選根音、音階（大調/小調/五聲/藍調）與和弦（大三/小三/屬七/大七/減三）。請解釋半音間隔如何決定情緒，並給我一組四和弦進行（例如 I–V–vi–IV）說明為什麼流行歌愛用它。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="ai-composition.html">AI 作曲：馬可夫鏈</a></h3><p>音階是安全區，AI 在裡面接龍寫旋律。</p></section>
+<section class="smallcard"><h3><a href="fourier-harmonics.html">傅立葉：諧波疊加</a></h3><p>和諧的頻率比，背後是諧波重疊。</p></section>
+<section class="smallcard"><h3><a href="https://cavedunissin.github.io/cavedu-steam-playground/sound-waves.html">STEAM：聲波</a></h3><p>頻率與音高的物理基礎。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜Web Audio 即時合成，音量先調小。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+var SCALES={major:[0,2,4,5,7,9,11,12],minor:[0,2,3,5,7,8,10,12],penta:[0,2,4,7,9,12],blues:[0,3,5,6,7,10,12]};
+var CHORDS={maj:[0,4,7],min:[0,3,7],"7":[0,4,7,10],maj7:[0,4,7,11],dim:[0,3,6]};
+function update(){var root=parseInt(sv("root")),sc=SCALES[sv("scale")],ch=CHORDS[sv("chord")];
+ clear();var Lx=40,W=640,whiteW=W/15,top=50,h=190;
+ var whites=[];for(var m=60;m<=84;m++)if([0,2,4,5,7,9,11].indexOf(m%12)>=0)whites.push(m);
+ whites.forEach(function(m,i){var x=Lx+i*whiteW;
+  var inScale=sc.some(function(s){return root+s===m||root+s-12===m});
+  var inChord=ch.some(function(s){return root+s===m});
+  rect(x,top,whiteW-2,h,inChord?"#bfdbfe":inScale?"#ede7fd":"#ffffff","#8b7bb8");
+  if(m%12===0)txt(noteName(m),x+whiteW/2,top+h+22,"#5b5170","center",13);
+  if(inChord)circ(x+whiteW/2,top+h-24,9,"#2563eb")});
+ var wi=0;
+ for(m=60;m<84;m++){if([0,2,4,5,7,9,11].indexOf(m%12)>=0){wi++;continue}
+  var x2=Lx+wi*whiteW-whiteW*0.32;
+  var inC=ch.some(function(s){return root+s===m});
+  rect(x2,top,whiteW*0.64,h*0.6,inC?"#2563eb":"#241536","#241536")}
+ txt("藍點＝和弦音　淡紫＝音階音",Lx,32,"#1d4ed8","left",15);
+ if(sv("scale")==="penta"&&sv("chord")==="maj7")txt("🦆 五聲＋大七，鴨子也覺得高級",680,32,"#db2777","right",14);
+ metrics([["根音",noteName(root)+"（"+fmt(midiHz(root),0)+" Hz）"],
+  ["音階音數",sc.length+" 音"],["和弦構成",ch.map(function(s){return noteName(root+s)}).join(" + ")],
+  ["半音間隔",ch.join(" / ")]]);
+ verdict(sv("chord")==="min"?"小三和弦：中間音只高 3 個半音，憂鬱感就來了——和大三只差 1 個半音。":
+  sv("chord")==="dim"?"減三和弦兩個小三度疊起來，緊張、不安定，耳朵急著想聽它解決。":
+  sv("scale")==="penta"?"五聲音階拿掉最容易撞的音，隨便彈都好聽，兒歌、民謠、吉他 solo 都愛用。":
+  sv("scale")==="minor"?"自然小調第 3、6、7 級各降半音，整體變暗——流行歌的傷心段落常這樣寫。":
+  "大調間隔 2-2-1-2-2-2-1 是明亮感的配方。換小三和弦聽那 1 個半音的差別。")}
+function playNotes(notes,step,dur){var a=ac();
+ notes.forEach(function(m,i){tone(midiHz(m),dur||1.1,"triangle",0.2,a.currentTime+i*(step||0))})}
+document.getElementById("playscale").addEventListener("click",function(){
+ var root=parseInt(sv("root")),sc=SCALES[sv("scale")];
+ var up=sc.map(function(s){return root+s}),down=up.slice(0,-1).reverse();
+ playNotes(up.concat(down),0.32,0.5)});
+document.getElementById("playchord").addEventListener("click",function(){
+ var root=parseInt(sv("root"));playNotes(CHORDS[sv("chord")].map(function(s){return root+s}),0,1.6)});
+document.getElementById("playarp").addEventListener("click",function(){
+ var root=parseInt(sv("root")),ch=CHORDS[sv("chord")].map(function(s){return root+s});
+ playNotes(ch.concat(ch.map(function(m){return m+12})),0.22,0.7)});
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

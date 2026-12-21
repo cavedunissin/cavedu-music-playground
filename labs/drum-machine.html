@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鼓機：16 步節奏機｜CAVEDU Music Playground</title>
+<meta name="description" content="點格子排 16 步鼓點，調 BPM 與 swing，用合成鼓聲聽律動。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#db2777 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">節奏</span>
+<h1>鼓機：16 步節奏機</h1>
+<p>一小節切成 16 格，點亮的格子就敲一下。流行歌的律動，大半是這樣排出來的。</p>
+<div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">建議戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="180" aria-label="節奏畫面"></canvas>
+<div id="grid"></div>
+<div><button class="playbtn" id="toggle" type="button">▶ 播放</button>
+<button class="playbtn" id="preset" type="button">換一個律動範例</button>
+<button class="playbtn" id="clearbtn" type="button">全部清空</button></div>
+<div class="controls">
+<div class="ctl"><label for="bpm">速度 BPM<output id="bpm-val"></output></label><input type="range" id="bpm" min="60" max="180" step="1" value="112" data-unit=" BPM"></div>
+<div class="ctl"><label for="swing">Swing 搖擺<output id="swing-val"></output></label><input type="range" id="swing" min="0" max="60" step="1" value="0" data-unit=" %"></div>
+</div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">先播放預設律動，再把 Swing 拉到 40%，聽偶數格被「拖晚」之後的搖擺感；然後自己點格子改鼓點。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>鼓機的聲音是錄真鼓。經典 TR-808 的鼓聲全是類比電路合成的，本頁也一樣：大鼓是頻率快速下滑的正弦波，小鼓和踩鈸是濾過的噪音。</div>
+<div class="takeaway">核心重點：節奏＝時間切格＋重音位置。BPM 決定格子多寬，swing 把偶數格往後拖一點點，機械感就變成人味。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">一拍 = 60 ÷ BPM 秒　，　16 分音符 = 一拍 ÷ 4</div>
+<ul><li>BPM = 每分鐘幾拍（beats per minute），112 BPM 時一拍約 0.54 秒</li><li>4/4 拍一小節 4 拍，切成 16 個十六分音符格子</li><li>Swing：偶數格延後 swing% × 格寬，50% 左右接近三連音的搖擺</li><li>大鼓合成：正弦波 150 Hz 快速滑到 45 Hz；小鼓＝噪音＋200 Hz 敲擊；踩鈸＝高通噪音短促版</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>112 BPM → 一拍 60÷112 ≈ 0.54 秒，一格（十六分音符）≈ 0.13 秒，一小節約 2.14 秒。Swing 40% 時偶數格延後約 0.05 秒——就這麼一點點，律動完全不同。</div>
+<p><b>原理與提出者：</b>1980 年 Roland TR-808 用類比電路合成鼓聲，上市時被嫌「不像真鼓」，後來卻定義了嘻哈與電子舞曲的聲音；1982 年 Roger Linn 的 LinnDrum 改用取樣。步進音序器（step sequencer）把節奏變成看得見的格子，是現代編曲軟體的祖先。</p></section>
+<details class="fold"><summary>教師提問</summary><p>為什麼大鼓常放在第 1、9 格，小鼓在第 5、13 格？把小鼓挪一格，感覺差在哪？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「16 步鼓機」lab，有大鼓/小鼓/踩鈸三軌、BPM 與 swing 控制。請解釋 4/4 拍與十六分音符格子的關係，給我三種曲風（流行、嘻哈、搖滾）的鼓點格子配置並說明重音邏輯。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="ai-composition.html">AI 作曲：馬可夫鏈</a></h3><p>鼓點排好了，旋律讓機率來接龍。</p></section>
+<section class="smallcard"><h3><a href="synthesizer.html">合成器</a></h3><p>鼓聲也是合成的，回去看波形怎麼變音色。</p></section>
+<section class="smallcard"><h3><a href="https://cavedunissin.github.io/cavedu-steam-playground/morse-code-sound.html">STEAM：摩斯密碼與聲音</a></h3><p>節奏也能編碼，聽聽點和劃。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜鼓聲全即時合成，音量先調小。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+var TRACKS=[["大鼓 Kick","kick"], ["小鼓 Snare","snare"], ["踩鈸 Hi-hat","hat"]];
+var PRESETS=[
+ [[1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1]],
+ [[1,0,0,1,0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1],[1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1]],
+ [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0]]];
+var presetIdx=0,pattern=JSON.parse(JSON.stringify(PRESETS[0]));
+var playing=false,step=0,nextTime=0,timer=null;
+function buildGrid(){var g=document.getElementById("grid");g.innerHTML="";
+ TRACKS.forEach(function(tr,r){var lab=document.createElement("div");lab.className="rowlabel";lab.textContent=tr[0];g.appendChild(lab);
+  var row=document.createElement("div");row.className="stepgrid";
+  for(var c=0;c<16;c++){(function(r,c){var b=document.createElement("button");b.type="button";
+   b.className="step"+(pattern[r][c]?" on":"");b.id="s"+r+"-"+c;
+   b.setAttribute("aria-label",tr[0]+" 第"+(c+1)+"格");
+   b.addEventListener("click",function(){pattern[r][c]=pattern[r][c]?0:1;b.classList.toggle("on",!!pattern[r][c]);update()});
+   row.appendChild(b)})(r,c)}
+  g.appendChild(row)})}
+function hit(kind,t){if(kind==="kick")tone(150,0.24,"sine",0.5,t,null,45);
+ else if(kind==="snare"){noiseHit(0.16,0.32,t,1800,"bandpass");tone(190,0.09,"triangle",0.18,t)}
+ else noiseHit(0.05,0.16,t,7500,"highpass")}
+function scheduler(){var a=ac(),spb=60/v("bpm")/4;
+ while(nextTime<a.currentTime+0.12){var s=step%16;
+  var when=nextTime+(s%2?spb*v("swing")/100:0);
+  TRACKS.forEach(function(tr,r){if(pattern[r][s])hit(tr[1],when)});
+  (function(s,when){setTimeout(function(){drawStep(s)},Math.max(0,(when-a.currentTime)*1000))})(s,when);
+  nextTime+=spb;step++}}
+function drawStep(s){document.querySelectorAll(".step.now").forEach(function(e){e.classList.remove("now")});
+ for(var r=0;r<3;r++){var e=document.getElementById("s"+r+"-"+s);if(e)e.classList.add("now")}
+ drawCanvas(s)}
+function drawCanvas(s){clear();var Lx=50,Rx=690;
+ for(var c=0;c<16;c++){var x=Lx+(Rx-Lx)*c/16,w=(Rx-Lx)/16;
+  rect(x+2,40,w-4,90,c===s?"#fce7f3":(c%4===0?"#ede7fd":"#fbfaff"),"#c9b8ec");
+  txt(String(c+1),x+w/2,152,"#5b5170","center",12)}
+ TRACKS.forEach(function(tr,r){for(c=0;c<16;c++)if(pattern[r][c])
+  circ(Lx+(Rx-Lx)*(c+0.5)/16,58+r*28,9,["#7c3aed","#db2777","#d97706"][r])});
+ txt("一小節 16 格（十六分音符）",Lx,28,"#5b21b6","left",15)}
+function update(){var bpm=v("bpm"),sw=v("swing"),count=0;
+ pattern.forEach(function(r){r.forEach(function(x){count+=x})});
+ drawCanvas(playing?step%16:-1);
+ metrics([["速度",fmt(bpm,0)+" BPM"],["一拍",fmt(60/bpm,2)+" 秒"],["一格",fmt(60/bpm/4*1000,0)+" ms"],
+  ["一小節",fmt(240/bpm,2)+" 秒"],["點亮格子",count+" / 48"]]);
+ verdict(count===0?"格子全空，播放只會聽到安靜——先點亮幾格，或按「換一個律動範例」。":
+  sw>=30?"Swing "+sw+"%：偶數格被拖晚，機械格子變成搖擺律動，嘻哈和爵士都靠這個。":
+  bpm>=150?"這速度接近鼓打貝斯/高速舞曲，格子只有 "+fmt(60/bpm/4*1000,0)+" ms，手指點格子要快。":
+  "大鼓踩重拍、小鼓打反拍（第 5、13 格）、踩鈸填空隙——這就是流行律動的骨架。試試 swing。");
+ if(count===48)txt("🦆 全滿！鴨子都跟不上這密度",690,28,"#db2777","right",14)}
+document.getElementById("toggle").addEventListener("click",function(){
+ if(playing){playing=false;clearInterval(timer);this.textContent="▶ 播放";
+  document.querySelectorAll(".step.now").forEach(function(e){e.classList.remove("now")});update()}
+ else{ac();playing=true;step=0;nextTime=ac().currentTime+0.06;
+  timer=setInterval(scheduler,25);this.textContent="⏸ 停止"}});
+document.getElementById("preset").addEventListener("click",function(){
+ presetIdx=(presetIdx+1)%PRESETS.length;pattern=JSON.parse(JSON.stringify(PRESETS[presetIdx]));buildGrid();update()});
+document.getElementById("clearbtn").addEventListener("click",function(){
+ pattern=pattern.map(function(r){return r.map(function(){return 0})});buildGrid();update()});
+buildGrid();
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

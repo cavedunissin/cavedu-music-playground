@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 作曲：馬可夫鏈｜CAVEDU Music Playground</title>
+<meta name="description" content="用馬可夫鏈統計接龍生成旋律，調溫度看隨機程度，誠實區分統計模型與大模型。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#059669 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">AI</span>
+<h1>AI 作曲：馬可夫鏈</h1>
+<p>電腦怎麼寫旋律？最古老的方法：統計「這個音後面常接哪個音」，然後擲骰子接龍。</p>
+<div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">建議戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="300" aria-label="鋼琴捲軸畫面"></canvas>
+<div><button class="playbtn" id="gen" type="button">🎲 生成新旋律並播放</button>
+<button class="playbtn" id="replay" type="button">▶ 重播這首</button></div>
+<div class="controls">
+<div class="ctl"><label for="temp">溫度 Temperature<output id="temp-val"></output></label><input type="range" id="temp" min="0" max="200" step="5" value="100" data-unit=" %"></div>
+<div class="ctl"><label for="len">旋律長度<output id="len-val"></output></label><input type="range" id="len" min="8" max="32" step="4" value="16" data-unit=" 音"></div>
+<div class="ctl"><label for="seedmel">訓練旋律</label><select id="seedmel">
+<option value="folk" selected>民謠風（五聲音階）</option><option value="march">進行曲風（大調跳進）</option>
+<option value="sad">憂鬱風（小調下行）</option></select></div>
+</div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">溫度 0% 每次都接最常見的音（無聊但安全），200% 亂接（驚喜但失控）。找找你覺得最好聽的溫度。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>這頁跑的是 ChatGPT 那種大模型。不是——這是 1906 年的馬可夫鏈，純統計接龍，沒有理解、沒有意圖。誠實標示：示意模型，原理和 LLM 的「預測下一個 token」同源，但規模天差地遠。</div>
+<div class="takeaway">核心重點：馬可夫鏈只記得前一個音，靠轉移機率表接龍。溫度控制機率分布的尖銳程度——LLM 生成文字用的也是同一個溫度旋鈕。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">P(下一個音 | 目前的音)　，　溫度調整：pᵢ^(1/T) 再正規化</div>
+<ul><li>轉移機率：訓練旋律裡，音 A 後面接音 B 的次數 ÷ A 出現總次數</li><li>T &lt; 1（溫度低）：高機率的音更占優勢，輸出保守重複</li><li>T &gt; 1（溫度高）：機率被攤平，冷門接法也常出現，輸出大膽失控</li><li>一階馬可夫鏈只看前 1 個音，所以旋律沒有長期結構、容易繞圈</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>民謠風訓練旋律裡，Mi（E）後面最常接 Re（D）或 Sol（G）。溫度 100% 照原機率擲骰；調到 20%，幾乎每次都接最常見的那個，旋律會變成短循環；調到 200%，連罕見跳進都常出現。</div>
+<p><b>原理與提出者：</b>Andrey Markov 1906 年提出馬可夫鏈分析文字序列；1957 年 Lejaren Hiller 與 Leonard Isaacson 用電腦寫出《Illiac Suite》，是第一首正式發表的電腦作曲。今天 LLM 預測下一個 token、溫度控制隨機性，概念一脈相承，只是參數量從幾十個機率變成上千億權重。</p></section>
+<details class="fold"><summary>教師提問</summary><p>馬可夫鏈旋律為什麼聽起來「像音樂但沒主題」？缺的是哪一層記憶？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「馬可夫鏈 AI 作曲」lab，可調溫度、長度與訓練旋律。請比較一階馬可夫鏈、n-gram 與 Transformer LLM 在生成序列上的差異，並解釋溫度在三者中扮演的角色。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="chords-scales.html">音階與和弦</a></h3><p>訓練旋律的安全區，就是音階。</p></section>
+<section class="smallcard"><h3><a href="earworm-melody.html">耳蟲旋律</a></h3><p>為什麼有些旋律黏在腦子裡甩不掉？</p></section>
+<section class="smallcard"><h3><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/labs/next-token-prediction.html">AI 素養：下一個 token 預測</a></h3><p>同一個概念，換到語言模型那邊看。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜統計示意模型，非大模型；音量先調小。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+// 音階級數（相對 C 大調/五聲），以 MIDI 音號表示
+var TRAIN={
+ folk:[60,62,64,67,64,62,60,62,64,64,62,62,60,60,62,64,67,69,67,64,62,64,62,60],
+ march:[60,64,67,72,67,64,60,64,65,69,72,69,65,64,62,60,62,64,67,64,60,60],
+ sad:[69,67,65,64,62,60,62,64,65,64,62,60,59,60,62,64,62,60,59,57,57]};
+var melody=[];
+function buildChain(notes){var chain={};
+ for(var i=0;i<notes.length-1;i++){var a=notes[i],b=notes[i+1];
+  chain[a]=chain[a]||{};chain[a][b]=(chain[a][b]||0)+1}
+ return chain}
+function generate(){var train=TRAIN[sv("seedmel")],chain=buildChain(train);
+ var T=Math.max(0.05,v("temp")/100),len=v("len");
+ var cur=train[0];melody=[cur];
+ for(var i=1;i<len;i++){var nexts=chain[cur];
+  if(!nexts){cur=train[Math.floor(Math.random()*train.length)];melody.push(cur);continue}
+  var keys=Object.keys(nexts),weights=keys.map(function(k){return Math.pow(nexts[k],1/T)});
+  var sum=weights.reduce(function(s,x){return s+x},0),r=Math.random()*sum,pick=keys[0];
+  for(var j=0;j<keys.length;j++){r-=weights[j];if(r<=0){pick=keys[j];break}}
+  cur=parseInt(pick);melody.push(cur)}
+ return melody}
+function draw(highlight){clear();var Lx=50,Rx=690,top=44,bottom=250;
+ var lo=55,hi=76;
+ for(var m=lo;m<=hi;m++){var y=bottom-(bottom-top)*(m-lo)/(hi-lo);
+  if(m%12===0){line(Lx,y,Rx,y,"#ddd0fb",1);txt(noteName(m),Lx-6,y+4,"#5b5170","right",12)}}
+ if(!melody.length){txt("按「生成新旋律」開始",360,150,"#5b21b6","center",18);return}
+ var w=(Rx-Lx)/melody.length;
+ melody.forEach(function(m,i){var x=Lx+i*w,y=bottom-(bottom-top)*(m-lo)/(hi-lo);
+  rect(x+2,y-9,w-4,18,i===highlight?"#ec4899":"#059669");
+  if(i>0){var pm=melody[i-1],py=bottom-(bottom-top)*(pm-lo)/(hi-lo);
+   line(Lx+(i-1)*w+w/2,py,x+w/2,y,"#a7c9bb",1.5)}});
+ txt("鋼琴捲軸：橫軸時間、縱軸音高",Lx,30,"#047857","left",15);
+ if(v("temp")>=200)txt("🦆 溫度爆表，鴨子作曲家失控中",Rx,30,"#db2777","right",14)}
+function update(){draw(-1);
+ var uniq={};melody.forEach(function(m){uniq[m]=1});
+ metrics([["溫度",fmt(v("temp"),0)+" %"],["長度",melody.length+" 音"],
+  ["用到音高",Object.keys(uniq).length+" 種"],
+  ["訓練旋律",TRAIN[sv("seedmel")].length+" 音"]]);
+ verdict(!melody.length?"按生成，聽統計接龍寫的旋律。":
+  v("temp")<=30?"溫度很低：幾乎只接最常見的音，安全但容易繞圈重複。":
+  v("temp")>=160?"溫度很高：冷門接法常出現，驚喜多、也容易失控走音。":
+  "中間溫度通常最好聽：有規律、偶有意外。LLM 的溫度旋鈕也是這樣用的。")}
+function playMelody(){if(!melody.length)generate();
+ var a=ac();
+ melody.forEach(function(m,i){(function(i){setTimeout(function(){draw(i)},i*320)})(i);
+  tone(midiHz(m),0.42,"triangle",0.22,a.currentTime+i*0.32)});
+ setTimeout(function(){draw(-1)},melody.length*320+200)}
+document.getElementById("gen").addEventListener("click",function(){generate();update();playMelody()});
+document.getElementById("replay").addEventListener("click",playMelody);
+generate();
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合成器：波形＋濾波＋ADSR｜CAVEDU Music Playground</title>
+<meta name="description" content="用 Web Audio 合成器聽正弦、方波、鋸齒、三角波的音色差異，調濾波截止頻率與 ADSR 包絡。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#7c3aed 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">音色</span>
+<h1>合成器：波形＋濾波＋ADSR</h1>
+<p>同一個音高，換波形就像換樂器。合成器只做三件事：產生波形、濾掉一部分、控制音量怎麼起落。</p>
+<div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">建議戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="320" aria-label="波形畫面"></canvas>
+<div><button class="playbtn" id="play" type="button">▶ 播放這個音</button><button class="playbtn" id="melody" type="button">▶ 用這音色彈小旋律</button></div>
+<div class="controls">
+<div class="ctl"><label for="wave">波形</label><select id="wave"><option value="sine">正弦波 sine（最純）</option><option value="triangle">三角波 triangle（柔和）</option><option value="square">方波 square（空心、電玩感）</option><option value="sawtooth" selected>鋸齒波 sawtooth（最亮、弦樂感）</option></select></div>
+<div class="ctl"><label for="note">音高（MIDI 音號）<output id="note-val"></output></label><input type="range" id="note" min="45" max="84" step="1" value="69"></div>
+<div class="ctl"><label for="cutoff">濾波截止頻率<output id="cutoff-val"></output></label><input type="range" id="cutoff" min="100" max="8000" step="50" value="4000" data-unit=" Hz"></div>
+<div class="ctl"><label for="attack">Attack 起音<output id="attack-val"></output></label><input type="range" id="attack" min="0" max="1000" step="10" value="10" data-unit=" ms"></div>
+<div class="ctl"><label for="release">Release 釋放<output id="release-val"></output></label><input type="range" id="release" min="50" max="3000" step="50" value="800" data-unit=" ms"></div>
+</div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">先用鋸齒波播放，再把截止頻率從 8000 拉到 200，聽亮度被「關掉」；然後換正弦波，同樣拉濾波——幾乎沒差，為什麼？</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>合成器是錄真樂器再播放。不是，它是即時算出波形，音色由波形形狀＋濾波＋包絡決定。</div>
+<div class="takeaway">核心重點：波形決定諧波含量（亮不亮），低通濾波砍掉截止頻率以上的諧波，ADSR 決定音量隨時間的形狀——鋼琴是快起慢落，弦樂是慢起慢落。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">f = 440 × 2^((n−69)/12) Hz　，　週期 T = 1 ÷ f</div>
+<ul><li>n = MIDI 音號，69 = A4（440 Hz，國際標準音高）</li><li>每高 12 個半音，頻率正好變 2 倍（一個八度）</li><li>諧波：基頻 f 的整數倍 2f、3f、4f…鋸齒波全有、方波只有奇數倍、正弦波只有基頻</li><li>低通濾波：只放行截止頻率以下的成分，砍掉的諧波越多聲音越暗</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>n = 69 → f = 440 Hz，週期約 2.27 ms。鋸齒波的諧波在 880、1320、1760 Hz…一路排下去；截止頻率設 4000 Hz，大約保留到第 9 個諧波，所以還很亮。拉到 500 Hz 只剩基頻，聽起來就接近正弦波。</div>
+<p><b>原理與提出者：</b>1920 年 Léon Theremin 的特雷門琴不用碰就能演奏，是最早的電子樂器之一；1964 年 Robert Moog 把振盪器＋濾波器＋包絡做成模組化合成器（Moog synthesizer），「減法合成」成為主流：先產生諧波豐富的波形，再用濾波減掉不要的。</p></section>
+<details class="fold"><summary>教師提問</summary><p>為什麼正弦波拉濾波幾乎沒變化？小提琴和長笛吹同一個音，差別在哪一層？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「合成器」lab，控制項有波形（正弦/三角/方波/鋸齒）、音高、濾波截止頻率、Attack、Release。請用國中生能懂的話解釋諧波與減法合成，給我三組參數分別模仿長笛、弦樂、電玩音效，並說明為什麼。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="fourier-harmonics.html">傅立葉：諧波疊加</a></h3><p>波形為什麼亮？把諧波一根一根疊回來。</p></section>
+<section class="smallcard"><h3><a href="https://cavedunissin.github.io/cavedu-steam-playground/sound-waves.html">STEAM：聲波</a></h3><p>先補物理：頻率、振幅、波長是什麼。</p></section>
+<section class="smallcard"><h3><a href="chords-scales.html">音階與和弦</a></h3><p>音色有了，音高怎麼排成好聽的組合？</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜Web Audio 即時合成，音量先調小。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+function waveVal(type,x){x=x-Math.floor(x);
+ if(type==="sine")return Math.sin(2*Math.PI*x);
+ if(type==="square")return x<0.5?0.8:-0.8;
+ if(type==="sawtooth")return 2*x-1;
+ return x<0.5?4*x-1:3-4*x}
+function update(){var wave=sv("wave"),note=v("note"),cut=v("cutoff"),atk=v("attack"),rel=v("release");
+ var f=midiHz(note);clear();
+ var Lx=50,Rx=690,mid=150,amp=105;
+ line(Lx,mid,Rx,mid,"#c9b8ec",1.5);
+ // 示意：濾波後波形以諧波截斷近似
+ var maxH=Math.max(1,Math.floor(cut/f));
+ ctx.strokeStyle="#b9a8e8";ctx.lineWidth=2;ctx.beginPath();
+ for(var i=0;i<=480;i++){var x=i/480*2,y=waveVal(wave,x);var px=Lx+(Rx-Lx)*i/480,py=mid-amp*y;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
+ ctx.strokeStyle="#7c3aed";ctx.lineWidth=3.5;ctx.beginPath();
+ for(i=0;i<=480;i++){x=i/480*2;var s=0,norm=0;
+  for(var h=1;h<=Math.min(maxH,24);h++){var a=0;
+   if(wave==="sine")a=h===1?1:0;
+   else if(wave==="sawtooth")a=1/h;
+   else if(wave==="square")a=h%2?1/h:0;
+   else a=h%2?1/(h*h)*((h%4===1)?1:-1):0;
+   s+=a*Math.sin(2*Math.PI*h*x);norm+=Math.abs(a)}
+  y=norm?s/norm*1.4:0;y=Math.max(-1,Math.min(1,y));
+  px=Lx+(Rx-Lx)*i/480;py=mid-amp*y;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
+ txt("淡色＝原始波形　紫色＝濾波後（示意）",Lx,34,"#5b21b6","left",15);
+ txt(noteName(note)+"　"+fmt(f,1)+" Hz",Rx,34,"#5b21b6","right",16);
+ // ADSR 示意
+ var bx=Lx,by=310,bw=Rx-Lx;
+ ctx.strokeStyle="#ec4899";ctx.lineWidth=2.5;ctx.beginPath();
+ var ax=bx+bw*0.08*(atk/1000)+10,rx=bx+bw-10-bw*0.35*(rel/3000);
+ ctx.moveTo(bx,by);ctx.lineTo(ax,by-34);ctx.lineTo(rx,by-26);ctx.lineTo(bx+bw-10,by);ctx.stroke();
+ txt("音量包絡 ADSR（示意）",bx,by-42,"#db2777","left",13);
+ if(wave==="sawtooth"&&cut<=200)txt("🦆 亮度關光光，只剩鴨子嗡嗡聲",Rx,60,"#db2777","right",14);
+ metrics([["音名",noteName(note)],["頻率",fmt(f,1)+" Hz"],["週期",fmt(1000/f,2)+" ms"],
+  ["保留諧波約",wave==="sine"?"1 個（只有基頻）":fmt(Math.min(maxH,99),0)+" 個"],
+  ["Attack / Release",fmt(atk,0)+" / "+fmt(rel,0)+" ms"]]);
+ verdict(wave==="sine"?"正弦波只有基頻、沒有諧波可砍，所以濾波拉了也幾乎沒差——這就是它聽起來最「純」的原因。":
+  cut<f*2?"截止頻率壓到接近基頻，諧波幾乎全被砍掉，聲音變暗變悶，接近正弦波。":
+  atk>500?"Attack 拉長，音慢慢浮出來，像弦樂或 pad；鋼琴的 Attack 接近 0。":
+  "鋸齒波諧波最豐富所以最亮。試著把截止頻率慢慢往下拉，聽亮度一層一層被關掉。");
+}
+function playNote(midi,when){var a=ac(),t=when||a.currentTime;
+ var o=a.createOscillator(),flt=a.createBiquadFilter(),g=a.createGain();
+ o.type=sv("wave");o.frequency.value=midiHz(midi);
+ flt.type="lowpass";flt.frequency.value=v("cutoff");
+ var atk=v("attack")/1000,rel=v("release")/1000,hold=0.55;
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(0.22,t+Math.max(0.01,atk));
+ g.gain.setValueAtTime(0.22,t+Math.max(0.01,atk)+hold);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+Math.max(0.01,atk)+hold+rel);
+ o.connect(flt);flt.connect(g);g.connect(a.destination);
+ o.start(t);o.stop(t+atk+hold+rel+0.1)}
+document.getElementById("play").addEventListener("click",function(){playNote(v("note"))});
+document.getElementById("melody").addEventListener("click",function(){var a=ac(),base=v("note");
+ [0,4,7,12,7,4,0].forEach(function(s,i){playNote(base+s,a.currentTime+i*0.34)})});
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

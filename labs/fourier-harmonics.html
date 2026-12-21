@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>傅立葉：諧波疊加｜CAVEDU Music Playground</title>
+<meta name="description" content="拉 8 根諧波滑桿疊出波形與音色，理解傅立葉級數。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#0891b2 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">音色</span>
+<h1>傅立葉：諧波疊加</h1>
+<p>任何樂器的音色，都是一堆正弦波按不同份量疊出來的。拉滑桿，親手疊一個音色。</p>
+<div class="chips"><span class="chip">建議時間：20 分鐘</span><span class="chip">建議戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="320" aria-label="疊加波形畫面"></canvas>
+<div><button class="playbtn" id="play" type="button">▶ 播放疊加音色</button>
+<button class="playbtn" id="preset" type="button">套用範例音色（輪流）</button></div>
+<div class="controls" id="sliders"></div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">先只留第 1 諧波播放（純正弦），再一根一根加上去，聽音色怎麼變豐富；奇數諧波全開、偶數全關，就是方波。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>傅立葉是考試才用的抽象數學。它就是「把複雜波形拆成正弦波清單」，MP3、JPEG、噪音消除、醫學影像全靠它。</div>
+<div class="takeaway">核心重點：週期波形 = 基頻 + 整數倍諧波的加權和。諧波份量表就是音色的指紋。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">y(t) = Σ Aₙ · sin(2π · n · f₀ · t)，n = 1, 2, 3, …</div>
+<ul><li>f₀ = 基頻（Hz），決定音高；本頁 f₀ = 220 Hz（A3）</li><li>Aₙ = 第 n 諧波的振幅（滑桿值 ÷ 100），決定音色</li><li>方波：只有奇數諧波，Aₙ = 1/n；鋸齒波：全部諧波，Aₙ = 1/n</li><li>諧波越多、份量越大，聲音越亮越刺；越少越圓潤</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>預設 A = [100, 50, 33, 25, 20, 17, 14, 13]（約 1/n），疊出來接近鋸齒波。把偶數諧波全拉到 0、奇數維持 1/n，就變成方波的空心電玩聲。</div>
+<p><b>原理與提出者：</b>Joseph Fourier 1822 年在《熱的解析理論》提出：任何週期函數都能拆成正弦與餘弦的級數。當年被質疑太大膽，如今是訊號處理的根基；Helmholtz 1863 年用共鳴器證明耳朵聽音色靠的正是諧波份量。</p></section>
+<details class="fold"><summary>教師提問</summary><p>為什麼電話裡的聲音聽起來「扁」？它砍掉了哪些諧波？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「傅立葉諧波疊加」lab，可調 8 根諧波振幅並播放。請解釋傅立葉級數與音色的關係，比較長笛、小提琴、方波的諧波份量表，並舉三個傅立葉在日常科技的應用。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="synthesizer.html">合成器</a></h3><p>減法合成是反過來：先全給，再用濾波砍。</p></section>
+<section class="smallcard"><h3><a href="chords-scales.html">音階與和弦</a></h3><p>諧波重疊多的音程，聽起來最和諧。</p></section>
+<section class="smallcard"><h3><a href="https://cavedunissin.github.io/cavedu-steam-playground/sound-waves.html">STEAM：聲波</a></h3><p>波的疊加原理，物理版在這裡。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜Web Audio 即時合成，音量先調小。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+var F0=220,presetIdx=0;
+var PRESETS=[[100,50,33,25,20,17,14,13],[100,0,33,0,20,0,14,0],[100,0,0,0,0,0,0,0],[100,60,20,40,10,25,5,12]];
+var PRESET_NAMES=["鋸齒波（1/n 全諧波）","方波（奇數諧波）","純正弦（只有基頻）","隨手調的怪音色"];
+(function(){var box=document.getElementById("sliders");
+ for(var n=1;n<=8;n++){var d=document.createElement("div");d.className="ctl";
+  d.innerHTML='<label for="h'+n+'">第 '+n+' 諧波 '+(F0*n)+' Hz<output id="h'+n+'-val"></output></label>'+
+   '<input type="range" id="h'+n+'" min="0" max="100" step="1" value="'+PRESETS[0][n-1]+'">';
+  box.appendChild(d)}})();
+function amps(){var a=[];for(var n=1;n<=8;n++)a.push(v("h"+n)/100);return a}
+function update(){var A=amps();clear();
+ var Lx=50,Rx=690,mid=140,amp=100;
+ line(Lx,mid,Rx,mid,"#c9b8ec",1.5);
+ var norm=Math.max(0.2,A.reduce(function(s,x){return s+x},0));
+ ctx.strokeStyle="#0891b2";ctx.lineWidth=3.5;ctx.beginPath();
+ for(var i=0;i<=480;i++){var x=i/480*2,y=0;
+  for(var n=1;n<=8;n++)y+=A[n-1]*Math.sin(2*Math.PI*n*x);
+  y=y/norm*1.5;y=Math.max(-1.05,Math.min(1.05,y));
+  var px=Lx+(Rx-Lx)*i/480,py=mid-amp*y;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
+ // 諧波長條
+ for(n=1;n<=8;n++){var bx=Lx+(Rx-Lx)*(n-0.5)/8;
+  rect(bx-16,300-A[n-1]*46,32,A[n-1]*46,n%2?"#7c3aed":"#ec4899");
+  txt(String(n),bx,316,"#5b5170","center",12)}
+ txt("疊加波形（2 個週期）",Lx,32,"#0e7490","left",15);
+ txt("諧波份量",Rx,32,"#0e7490","right",13);
+ var active=A.filter(function(x){return x>0.01}).length;
+ var oddOnly=A.every(function(x,i){return i%2===0||x<0.01})&&active>1;
+ if(active===8&&A.every(function(x){return x>0.9}))txt("🦆 諧波全開，鴨子耳朵要炸了",Rx,58,"#db2777","right",14);
+ metrics([["基頻 f₀",F0+" Hz（A3）"],["啟用諧波",active+" / 8"],
+  ["最高諧波",active?fmt(F0*Math.max.apply(null,A.map(function(x,i){return x>0.01?i+1:0})),0)+" Hz":"—"],
+  ["音色判斷",active<=1?"純正弦":oddOnly?"接近方波":"自訂音色"]]);
+ verdict(active<=1?"只有基頻：最純的正弦波，像音叉或長笛的高音。加諧波進來聽變化。":
+  oddOnly?"只剩奇數諧波——這就是方波的配方，空心、電玩感。":
+  active>=6?"諧波豐富、聲音明亮。把高次諧波拉低，音色立刻變圓潤。":
+  "每加一根諧波，波形就多一個折角、音色多一層。試試範例音色輪流聽。")}
+document.getElementById("play").addEventListener("click",function(){
+ var a=ac(),A=amps(),t=a.currentTime;
+ var g=a.createGain();g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(0.5,t+0.03);
+ g.gain.setValueAtTime(0.5,t+1.2);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
+ g.connect(a.destination);
+ A.forEach(function(amp,n){if(amp<0.01)return;
+  var o=a.createOscillator();o.type="sine";o.frequency.value=F0*(n+1);
+  var og=a.createGain();og.gain.value=amp*0.35;
+  o.connect(og);og.connect(g);o.start(t);o.stop(t+2)})});
+document.getElementById("preset").addEventListener("click",function(){
+ presetIdx=(presetIdx+1)%PRESETS.length;
+ PRESETS[presetIdx].forEach(function(val,i){var e=document.getElementById("h"+(i+1));
+  e.value=val;var o=document.getElementById("h"+(i+1)+"-val");if(o)o.textContent=val});
+ update();verdict("範例音色："+PRESET_NAMES[presetIdx]+"。按播放聽，再自己微調滑桿。")});
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

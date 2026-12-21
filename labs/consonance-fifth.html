@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>為什麼完全五度好聽？協和與不協和｜CAVEDU Music Playground</title>
+<meta name="description" content="問題驅動：為什麼人喜歡完全五度、為什麼有些音程刺耳？聽頻率比與拍頻，心理聲學解釋非定論。">
+<link rel="stylesheet" href="../assets/lab.css"></head><body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<main id="main">
+<nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
+<div class="labhero" style="background:linear-gradient(135deg,#9333ea 0%,#1e1033 165%)">
+<span class="tag" style="background:rgba(0,0,0,.32)">聲音問題</span>
+<h1>為什麼完全五度好聽？</h1>
+<p>兩個音同時響，有些融合得像一個音，有些刺耳想躲。差別在頻率比簡不簡單。</p>
+<div class="chips"><span class="chip">建議時間：15 分鐘</span><span class="chip">建議戴耳機</span></div></div>
+<section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
+<canvas id="cv" width="720" height="300" aria-label="兩音波形畫面"></canvas>
+<div><button class="playbtn" id="play" type="button">▶ 同時播放兩音</button>
+<button class="playbtn" id="tour" type="button">▶ 音程巡禮（半音到八度）</button></div>
+<div class="controls">
+<div class="ctl"><label for="semi">第二音高出幾半音<output id="semi-val"></output></label><input type="range" id="semi" min="0" max="12" step="1" value="7" data-unit=" 半音"></div>
+<div class="ctl"><label for="timbre">音色</label><select id="timbre">
+<option value="sine">純正弦（無諧波）</option><option value="sawtooth" selected>鋸齒波（諧波豐富）</option></select></div>
+</div>
+<div class="metrics" id="out"></div>
+<div class="verdict" id="verdict"></div>
+<p class="hint">停在 7 半音（完全五度）播放，再慢慢滑到 6 半音（三全音）——只差半音，感覺從安定變不安。換純正弦再聽一次，不協和感會變弱。</p>
+</section>
+<div class="mis"><b>先打破誤解：</b>協和是文化習慣、沒有物理基礎。文化確實影響偏好，但頻率比與諧波重疊是物理事實；兩者一起作用，以下是心理聲學的主流解釋，不是定論。</div>
+<div class="takeaway">核心重點：頻率比越簡單（2:1 八度、3:2 五度、4:3 四度），兩音的諧波重疊越多、拍頻越少，聽起來越融合安定。</div>
+<section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">完全五度比 = 3:2　，　拍頻 = |f₁ − f₂|（接近但不相等的頻率互相干涉）</div>
+<ul><li>基頻 220 Hz，完全五度上方是 330 Hz（220×3/2），低音第 3 諧波（660）正好等於高音第 2 諧波（660）</li><li>諧波重疊多 → 耳朵把它們聽成「同一個聲音的成分」，感覺融合</li><li>小二度（1 半音）諧波大量錯開又彼此接近，產生快速拍頻與粗糙感（roughness）</li><li>純正弦沒有諧波可打架，所以不協和感明顯變弱——可以自己驗證</li></ul>
+<div class="worked"><b>代入本頁預設值：</b>7 半音 = 完全五度，頻率比約 1.498 ≈ 3:2。滑到 6 半音（三全音）比值約 1.414，中世紀音樂理論稱它「音樂中的魔鬼」（diabolus in musica），一度被迴避——這是歷史說法，現代爵士反而愛用它製造張力。</div>
+<p><b>原理與提出者：</b>畢達哥拉斯學派（約西元前 6 世紀）以弦長比解釋協和；Helmholtz 1863 年提出拍頻與粗糙感理論；現代研究（Plomp &amp; Levelt 1965 等）用臨界頻寬解釋粗糙感，但文化學習的影響仍在討論中——誠實標示：心理聲學解釋，非定論。</p></section>
+<details class="fold"><summary>教師提問</summary><p>換純正弦後三全音還刺耳嗎？這告訴我們不協和感來自哪裡？</p></details>
+<details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
+<pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「為什麼完全五度好聽」lab，可調兩音半音距離與音色。請解釋協和/不協和的物理（頻率比、諧波重疊、拍頻、臨界頻寬）與文化因素，並指出哪些是共識、哪些仍有爭議。</pre>
+<button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
+<section><h2>相關實驗室</h2><div class="smallcards">
+<section class="smallcard"><h3><a href="tension-resolution.html">未解決和弦為什麼怪？</a></h3><p>不協和用得好，就是張力與解決。</p></section>
+<section class="smallcard"><h3><a href="fourier-harmonics.html">傅立葉：諧波疊加</a></h3><p>諧波重疊，先看諧波長什麼樣。</p></section>
+<section class="smallcard"><h3><a href="chords-scales.html">音階與和弦</a></h3><p>五度是和弦的骨架，回去組和弦。</p></section>
+</div></section>
+<p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
+<footer>CAVEDU Music Playground｜心理聲學解釋非定論，音量先調小。</footer>
+</main>
+<script src="../assets/lab.js?v=1"></script>
+<script src="../assets/audio.js?v=1"></script>
+<script>
+var NAMES=["同音 Unison","小二度","大二度","小三度","大三度","完全四度","三全音 Tritone","完全五度","小六度","大六度","小七度","大七度","八度 Octave"];
+var RATIOS=["1:1","16:15","9:8","6:5","5:4","4:3","45:32","3:2","8:5","5:3","9:5","15:8","2:1"];
+var FEEL=["完全融合","最刺耳","緊張","柔和憂鬱","明亮溫暖","安定空曠","不安、想解決","安定融合","溫暖","明亮開闊","想解決","尖銳想解決","完全融合"];
+function update(){var semi=v("semi"),f1=220,f2=220*Math.pow(2,semi/12);
+ clear();var Lx=50,Rx=690,mid=150;
+ line(Lx,mid,Rx,mid,"#c9b8ec",1.5);
+ function drawWave(f,color,alpha,width){ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.lineWidth=width;ctx.beginPath();
+  for(var i=0;i<=480;i++){var x=i/480,y=Math.sin(2*Math.PI*(f/55)*x);
+   if(sv("timbre")==="sawtooth"){y=0;for(var h=1;h<=6;h++)y+=Math.sin(2*Math.PI*h*(f/55)*x)/h;y*=0.7}
+   var px=Lx+(Rx-Lx)*x,py=mid-70*Math.max(-1.1,Math.min(1.1,y));
+   i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();ctx.globalAlpha=1}
+ drawWave(f1,"#7c3aed",0.55,2.5);drawWave(f2,"#ec4899",0.55,2.5);
+ txt("低音 220 Hz",Lx,40,"#7c3aed","left",15);
+ txt("高音 "+fmt(f2,0)+" Hz（+"+semi+" 半音）",Rx,40,"#db2777","right",15);
+ txt(NAMES[semi]+"　比值約 "+RATIOS[semi]+"　感覺："+FEEL[semi],360,272,"#5b21b6","center",17);
+ if(semi===6)txt("🦆 三全音，鴨子也覺得怪怪的",Rx,66,"#db2777","right",14);
+ metrics([["音程",NAMES[semi]],["頻率比約",RATIOS[semi]],
+  ["高音頻率",fmt(f2,1)+" Hz"],["感覺",FEEL[semi]]]);
+ verdict(semi===7?"完全五度 3:2：諧波大量重疊，兩音幾乎融合——搖滾的 power chord 就是根音＋五度。":
+  semi===6?"三全音：比值最不簡單、諧波打架，張力最強，耳朵急著想聽它解決到五度或八度。":
+  semi===1?"小二度：兩音太接近，拍頻與粗糙感最強，通常最刺耳。換純正弦會緩和很多。":
+  semi===12||semi===0?"八度/同音 2:1 或 1:1，諧波完全重疊，聽起來像同一個音變厚。":
+  "滑到 7（五度）和 6（三全音）對比，只差半音、感覺天差地遠。")}
+function playPair(semi,when){var a=ac(),t=when||a.currentTime;
+ tone(220,1.6,sv("timbre"),0.16,t);tone(220*Math.pow(2,semi/12),1.6,sv("timbre"),0.16,t)}
+document.getElementById("play").addEventListener("click",function(){playPair(v("semi"))});
+document.getElementById("tour").addEventListener("click",function(){var a=ac();
+ for(var s=0;s<=12;s++)(function(s){playPair(s,a.currentTime+s*0.85);
+  setTimeout(function(){var e=document.getElementById("semi");e.value=s;
+   document.getElementById("semi-val").textContent=s+" 半音";update()},s*850)})(s)});
+</script>
+<script data-goatcounter="https://cavedu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
