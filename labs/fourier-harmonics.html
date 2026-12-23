@@ -44,6 +44,25 @@
 <script src="../assets/lab.js?v=3"></script>
 <script src="../assets/audio.js?v=2"></script>
 <script>
+/* 高解析渲染：邏輯座標維持 720×320，backing store 依顯示寬度 × devicePixelRatio 放大，
+   再用 transform 縮回邏輯座標，線條與文字在 Retina／手機上都銳利（互動邏輯不變）。 */
+var LOGICAL_W=720,LOGICAL_H=320;
+function setupHiDPI(){
+ if(!cv||!ctx)return;
+ var dpr=Math.min(window.devicePixelRatio||1,3);
+ var cssW=cv.clientWidth||LOGICAL_W;
+ var scale=(cssW/LOGICAL_W)*dpr;
+ var bw=Math.round(LOGICAL_W*scale),bh=Math.round(LOGICAL_H*scale);
+ if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
+ ctx.setTransform(scale,0,0,scale,0,0);
+ ctx.lineJoin="round";ctx.lineCap="round";
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+}
+setupHiDPI();
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(function(){setupHiDPI();if(window.update)update()},120)});
 var F0=220,presetIdx=0;
 var PRESETS=[[100,50,33,25,20,17,14,13],[100,0,33,0,20,0,14,0],[100,0,0,0,0,0,0,0],[100,60,20,40,10,25,5,12]];
 var PRESET_NAMES=["鋸齒波（1/n 全諧波）","方波（奇數諧波）","純正弦（只有基頻）","隨手調的怪音色"];
@@ -58,10 +77,10 @@ function update(){var A=amps();clear();
  line(Lx,mid,Rx,mid,"#c9b8ec",1.5);
  var norm=Math.max(0.2,A.reduce(function(s,x){return s+x},0));
  ctx.strokeStyle="#0891b2";ctx.lineWidth=3.5;ctx.beginPath();
- for(var i=0;i<=480;i++){var x=i/480*2,y=0;
+ for(var i=0;i<=960;i++){var x=i/960*2,y=0;
   for(var n=1;n<=8;n++)y+=A[n-1]*Math.sin(2*Math.PI*n*x);
   y=y/norm*1.5;y=Math.max(-1.05,Math.min(1.05,y));
-  var px=Lx+(Rx-Lx)*i/480,py=mid-amp*y;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
+  var px=Lx+(Rx-Lx)*i/960,py=mid-amp*y;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();
  // 諧波長條
  for(n=1;n<=8;n++){var bx=Lx+(Rx-Lx)*(n-0.5)/8;
   rect(bx-16,300-A[n-1]*46,32,A[n-1]*46,n%2?"#7c3aed":"#ec4899");
