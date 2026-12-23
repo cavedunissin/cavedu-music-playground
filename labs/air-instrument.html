@@ -16,6 +16,10 @@
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <canvas id="cv" width="720" height="320" aria-label="空氣樂器演奏區" style="touch-action:none;cursor:crosshair"></canvas>
 <video class="cam" id="cam" playsinline muted style="display:none"></video>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<figure style="margin:0"><canvas id="waveCv" width="356" height="110" aria-label="即時波形示波器" style="background:#0f172a"></canvas><figcaption style="font-size:13px;color:#155e75;text-align:center">即時波形（示波器）</figcaption></figure>
+<figure style="margin:0"><canvas id="specCv" width="356" height="110" aria-label="即時頻譜" style="background:#0f172a"></canvas><figcaption style="font-size:13px;color:#155e75;text-align:center">即時頻譜（低頻 ←→ 高頻）</figcaption></figure>
+</div>
 <div><button class="playbtn" id="playBtn" type="button">▶ 開始演奏（滑鼠/觸控）</button>
 <button class="playbtn" id="camBtn" type="button">📷 開攝影機揮手演奏</button></div>
 <div class="controls">
@@ -53,6 +57,21 @@
 <script>
 
 var playing=false,osc=null,gainNode=null,pos={x:0.5,y:0.5},camStream=null,camTimer=null,prevFrame=null;
+var analyser=null,scopeRAF=null;
+function drawScope(){var wc=document.getElementById("waveCv"),sc=document.getElementById("specCv");
+ var w=wc.getContext("2d"),s=sc.getContext("2d");
+ w.fillStyle="#0f172a";w.fillRect(0,0,356,110);s.fillStyle="#0f172a";s.fillRect(0,0,356,110);
+ w.strokeStyle="#334155";w.beginPath();w.moveTo(0,55);w.lineTo(356,55);w.stroke();
+ if(analyser){var td=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(td);
+  w.strokeStyle="#22d3ee";w.lineWidth=2;w.beginPath();
+  for(var i=0;i<td.length;i++){var x=i/td.length*356,y=td[i]/255*110;i?w.lineTo(x,y):w.moveTo(x,y)}
+  w.stroke();
+  var fd=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(fd);
+  var bars=48,bw=356/bars;
+  for(var b=0;b<bars;b++){var idx=Math.floor(Math.pow(b/bars,1.6)*fd.length*0.7);
+   var h=fd[idx]/255*104;s.fillStyle="#a78bfa";s.fillRect(b*bw+1,110-h,bw-2,h)}}
+ if(playing)scopeRAF=requestAnimationFrame(drawScope)}
+function stopScope(){if(scopeRAF)cancelAnimationFrame(scopeRAF);scopeRAF=null;analyser=null;drawScope()}
 var PENTA=[0,2,4,7,9];
 function freqAt(x){var oct=v("range"),f=220*Math.pow(2,oct*x);
  if(sv("quant")==="scale"){var semi=Math.round(12*Math.log2(f/220));
@@ -81,9 +100,11 @@ function applyPos(){if(!osc)return;var a=ac(),f=freqAt(pos.x);
 function startOsc(){if(osc)return;var a=ac();AudioStopped=false;
  osc=a.createOscillator();osc.type=sv("wave");
  gainNode=a.createGain();gainNode.gain.value=0;
- osc.connect(gainNode);gainNode.connect(masterOut());osc.start();
+ osc.connect(gainNode);gainNode.connect(masterOut());
+ analyser=a.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=0.75;
+ gainNode.connect(analyser);osc.start();drawScope();
  playing=true;document.getElementById("playBtn").textContent="⏹ 停止演奏";applyPos()}
-function stopAll(){playing=false;
+function stopAll(){playing=false;stopScope();
  if(osc){try{osc.stop()}catch(e){}osc=null}
  if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
  if(camTimer)clearInterval(camTimer);camTimer=null;prevFrame=null;
@@ -116,6 +137,7 @@ document.getElementById("camBtn").addEventListener("click",function(){
     if(n>12){pos.x=1-(sx/n)/64;pos.y=(sy/n)/48;applyPos()}}
    prevFrame=new Uint8ClampedArray(img)},90)})
  .catch(function(e){verdict("攝影機權限被拒（"+e.name+"）。滑鼠/觸控演奏照常可用。","bad")})});
+drawScope();
 registerStop(stopAll);
 
 </script>
