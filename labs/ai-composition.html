@@ -77,7 +77,7 @@ function draw(highlight){clear();var Lx=50,Rx=690,top=44,bottom=250;
  if(!melody.length){txt("按「生成新旋律」開始",360,150,"#5b21b6","center",18);return}
  var w=(Rx-Lx)/melody.length;
  melody.forEach(function(m,i){var x=Lx+i*w,y=bottom-(bottom-top)*(m-lo)/(hi-lo);
-  rect(x+2,y-9,w-4,18,i===highlight?"#ec4899":"#059669");
+  rect(x+2,y-4,w-4,8,i===highlight?"#ec4899":"#059669");
   if(i>0){var pm=melody[i-1],py=bottom-(bottom-top)*(pm-lo)/(hi-lo);
    line(Lx+(i-1)*w+w/2,py,x+w/2,y,"#a7c9bb",1.5)}});
  txt("鋼琴捲軸：橫軸時間、縱軸音高",Lx,30,"#047857","left",15);
