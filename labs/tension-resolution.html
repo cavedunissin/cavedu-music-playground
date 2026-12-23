@@ -16,6 +16,8 @@
 <div class="chips"><span class="chip">建議時間：15 分鐘</span><span class="chip">建議戴耳機</span></div></div>
 <section class="panel playpanel"><h2 style="margin-top:0">動手調調看</h2>
 <canvas id="cv" width="720" height="300" aria-label="張力曲線畫面"></canvas>
+<div id="staffTitle" style="font-weight:900;color:#9d174d;text-align:center;margin-top:6px">🎼 五線譜：G7（G3+B3+D4+F4）→ C（C4+E4+G4）</div>
+<svg id="staff" viewBox="0 0 720 270" width="100%" role="img" aria-label="五線譜：屬七到主和弦" style="display:block;background:#fffdf5;border-radius:12px"></svg>
 <div><button class="playbtn" id="unresolved" type="button">▶ 只彈屬七，停住不解決</button>
 <button class="playbtn" id="resolved" type="button">▶ 屬七 → 主和弦（解決）</button>
 <button class="playbtn" id="prog" type="button">▶ 經典進行 I–V–vi–IV</button></div>
@@ -67,7 +69,55 @@ function drawCurve(progress,mode){clear();var Lx=60,Rx=680,top=50,bottom=240;
  txt(mode==="unresolved"?"G7 停住：張力吊著不放":mode==="resolved"?"G7 → 主和弦：張力釋放":"張力曲線示意圖",
   Lx,32,"#9d174d","left",15);
  if(sv("mode")==="minor")txt("🦆 小調解決，鴨子也感傷",Rx,32,"#db2777","right",14)}
-function update(){drawCurve(0,animMode);
+
+/* 五線譜（作法同 STEAM chord-harmony：SVG 高音譜、全音符、加線、升降記號、音名） */
+var LETTERS=["C","D","E","F","G","A","B"],NATURAL={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function spNote(letter,acc,octave){return{letter:letter,acc:acc,octave:octave,
+ step:octave*7+LETTERS.indexOf(letter),
+ name:letter+(acc===1?"♯":acc===-1?"♭":"")+octave}}
+function N(str){var m=str.match(/^([A-G])(#|b)?(\d)$/);
+ return spNote(m[1],m[2]==="#"?1:m[2]==="b"?-1:0,+m[3])}
+function staffChords(kind){var minor=sv("mode")==="minor";
+ if(kind==="prog")return minor?
+  [{label:"i",notes:["A3","C4","E4"]},{label:"V",notes:["G3","B3","D4"]},
+   {label:"VI",notes:["F3","A3","C4"]},{label:"V7",notes:["G3","B3","D4","F4"]}]:
+  [{label:"I",notes:["C4","E4","G4"]},{label:"V",notes:["G3","B3","D4"]},
+   {label:"vi",notes:["A3","C4","E4"]},{label:"IV",notes:["F3","A3","C4"]}];
+ return[{label:"G7 屬七",notes:["G3","B3","D4","F4"]},
+  {label:minor?"Cm 主和弦":"C 主和弦",notes:minor?["C4","Eb4","G4"]:["C4","E4","G4"]}]}
+var staffTimers=[];
+function drawStaff(kind,active,hiNames){var chords=staffChords(kind);
+ var x0=56,x1=700,topY=58,gap=19,bottomY=topY+4*gap; /* bottom line E4 step30 */
+ function yOf(n){return bottomY-(n.step-30)*(gap/2)}
+ var g="";
+ chords.forEach(function(c,i){var cx=chords.length===2?[250,520][i]:170+i*145;
+  if(i===active)g+='<rect x="'+(cx-62)+'" y="34" width="124" height="196" rx="14" fill="#fdf2f8" stroke="#be185d" stroke-width="2.5"/>'});
+ for(var i=0;i<5;i++)g+='<line x1="'+x0+'" y1="'+(topY+i*gap)+'" x2="'+x1+'" y2="'+(topY+i*gap)+'" stroke="#334155" stroke-width="1.6"/>';
+ g+='<text x="60" y="'+(bottomY+16)+'" font-size="88" fill="#1e293b">𝄞</text>';
+ g+='<line x1="'+x1+'" y1="'+topY+'" x2="'+x1+'" y2="'+bottomY+'" stroke="#334155" stroke-width="4"/>';
+ chords.forEach(function(c,ci){var cx=chords.length===2?[250,520][ci]:170+ci*145;
+  var notes=c.notes.map(N).sort(function(a,b){return a.step-b.step});
+  notes.forEach(function(n,ni){var y=yOf(n),hi=hiNames&&hiNames.indexOf(n.name)>=0;
+   for(var sl=28;sl>=n.step;sl-=2)if(sl<30)g+='<line x1="'+(cx-32)+'" y1="'+(bottomY-(sl-30)*gap/2)+'" x2="'+(cx+32)+'" y2="'+(bottomY-(sl-30)*gap/2)+'" stroke="#334155" stroke-width="1.6"/>';
+   for(var sl2=40;sl2<=n.step;sl2+=2)g+='<line x1="'+(cx-32)+'" y1="'+(bottomY-(sl2-30)*gap/2)+'" x2="'+(cx+32)+'" y2="'+(bottomY-(sl2-30)*gap/2)+'" stroke="#334155" stroke-width="1.6"/>';
+   var dx=(ni>0&&n.step-notes[ni-1].step<=1)?28:0;
+   if(n.acc)g+='<text x="'+(cx+dx-40)+'" y="'+(y+9)+'" font-size="29" fill="#b45309" font-weight="700">'+(n.acc===1?"♯":"♭")+'</text>';
+   g+='<ellipse cx="'+(cx+dx)+'" cy="'+y+'" rx="16" ry="11.5" fill="'+(hi?"#fbcfe8":"#fffdf5")+'" stroke="'+(hi?"#be185d":"#7c3aed")+'" stroke-width="'+(hi?5.5:4)+'" transform="rotate(-18 '+(cx+dx)+' '+y+')"/>';
+});
+  g+='<text x="'+cx+'" y="252" font-size="17" font-weight="900" fill="'+(ci===active?"#be185d":"#5b5170")+'" text-anchor="middle">'+c.label+'</text>';
+  g+='<text x="'+cx+'" y="30" font-size="15" font-weight="700" fill="#7c3aed" text-anchor="middle">'+notes.map(function(n){return n.name}).join("+")+'</text>'});
+ /* 解決趨向箭頭 B3→C4、F4→E4/Eb4 */
+ if(kind!=="prog"&&active===1){var minor=sv("mode")==="minor";
+  [[N("B3"),N("C4")],[N("F4"),N(minor?"Eb4":"E4")]].forEach(function(pr){
+   var y1=yOf(pr[0]),y2=yOf(pr[1]);
+   g+='<path d="M 292 '+y1+' C 370 '+(y1-14)+', 430 '+(y2-14)+', 478 '+y2+'" fill="none" stroke="#be185d" stroke-width="3" stroke-dasharray="6 4"/>';
+   g+='<path d="M 478 '+y2+' l -11 -5 l 2 11 z" fill="#be185d"/>'})}
+ document.getElementById("staff").innerHTML=g;
+ document.getElementById("staffTitle").textContent="🎼 五線譜："+
+  chords.map(function(c){return c.label+"（"+c.notes.map(function(x){return N(x).name}).join("+")+"）"}).join(" → ")}
+function staffLater(ms,fn){staffTimers.push(setTimeout(fn,ms))}
+function staffClear(){staffTimers.forEach(clearTimeout);staffTimers=[]}
+function update(){drawCurve(0,animMode);staffClear();drawStaff("resolve",-1,null);
  metrics([["調式",sv("mode")==="major"?"大調（明亮）":"小調（憂鬱）"],
   ["屬七和弦","G7 = G+B+D+F"],
   ["解決到",sv("mode")==="major"?"C = C+E+G":"Cm = C+Eb+G"],
@@ -81,19 +131,24 @@ function animate(mode,durMs){animMode=mode;var t0=performance.now();
   if(p<1)requestAnimationFrame(frame)})(t0)}
 document.getElementById("unresolved").addEventListener("click",function(){
  chord([55,59,62,65],ac().currentTime,2.6);animate("unresolved",2600);
+ staffClear();drawStaff("resolve",0,["B3","F4"]);
  verdict("G7 停住了……B 想去 C、F 想去 E，兩條半音趨向都被吊著，這就是「怪」。")});
 document.getElementById("resolved").addEventListener("click",function(){
  var a=ac(),wait=v("wait")/1000;
  chord([55,59,62,65],a.currentTime,wait+0.4);
  var tonic=sv("mode")==="major"?[48,60,64,67]:[48,60,63,67];
  chord(tonic,a.currentTime+wait,2.2);animate("resolved",(wait+2.2)*1000);
+ staffClear();drawStaff("resolve",0,["B3","F4"]);
+ staffLater(wait*1000,function(){drawStaff("resolve",1,
+  sv("mode")==="minor"?["C4","Eb4"]:["C4","E4"])});
  verdict("解決了：B→C、F→"+(sv("mode")==="major"?"E":"Eb")+"，預測成真，張力釋放。等待越久爽感越強。")});
 document.getElementById("prog").addEventListener("click",function(){
  var a=ac(),minor=sv("mode")==="minor";
  var prog=minor?[[57,60,64],[55,59,62],[53,57,60],[55,59,62,65]]:
   [[60,64,67],[55,59,62],[57,60,64],[53,57,60]];
  prog.forEach(function(c,i){chord(c,a.currentTime+i*0.9,1.1)});
- animate("resolved",3600);
+ animate("resolved",3600);staffClear();drawStaff("prog",0,null);
+ prog.forEach(function(c,i){if(i)staffLater(i*900,function(){drawStaff("prog",i,null)})});
  verdict(minor?"小調進行 i–V–VI–V：憂鬱但有推進感，結尾屬和弦又把張力吊起來。":
   "I–V–vi–IV：流行歌最常見的四和弦，張力起伏剛剛好，所以聽不膩。")});
 </script>
