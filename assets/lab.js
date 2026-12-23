@@ -263,7 +263,8 @@ document.addEventListener("DOMContentLoaded",function(){
      pill.textContent="🧭 探索 "+visited.length+"/"+GOAL+"・還差 "+(GOAL-visited.length)+" 個"});
    }
    nav.appendChild(pill)}
-  if(visited.length>=GOAL&&!isUnlocked()){
+  if(new URLSearchParams(location.search).get("egg")==="1"){setTimeout(showModal,300)}
+  else if(visited.length>=GOAL&&!isUnlocked()){
    markUnlocked(); /* 先記錄已解鎖，之後不重複自動彈窗（pill 仍可手動重看） */
    setTimeout(showModal,900)}}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
