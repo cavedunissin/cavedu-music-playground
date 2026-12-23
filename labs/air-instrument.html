@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAB 23 空氣樂器：揮手演奏 Theremin｜CAVEDU Music Playground</title>
-<meta name="description" content="滑鼠、觸控或攝影機動作追蹤控制音高音量。攝影機用本機亮度差分追蹤，非 AI 手勢辨識，誠實標示。">
+<title>LAB 14 空氣樂器：揮手演奏 Theremin｜CAVEDU Music Playground</title>
+<meta name="description" content="滑鼠、觸控或攝影機動作追蹤控制音高音量。攝影機用本機亮度差分追蹤，非 AI 手勢辨識。">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
 <a class="skip-link" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
-<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a><a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a><a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a></nav></div></header>
 <main id="main">
 <nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#0e7490 0%,#1e1033 165%)">
@@ -32,21 +32,21 @@
 <div class="metrics" id="out"></div>
 <div class="verdict" id="verdict"></div>
 </section>
-<div class="mis"><b>先打破誤解：</b>空氣樂器一定要 AI 手勢辨識。這頁用滑鼠與簡單的影像差分就能演奏，AI 是選項不是門檻，誠實標示用了什麼。</div>
+<div class="mis"><b>先打破誤解：</b>空氣樂器一定要 AI 手勢辨識。這頁用滑鼠與簡單的影像差分就能演奏，AI 是選項不是門檻。</div>
 <div class="takeaway">核心重點：把位置映射成音高與音量就是樂器；對數映射讓每個八度等寬，五聲音階吸附讓亂揮也好聽。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">音高 f = f_min · (f_max/f_min)^x　（x = 水平位置 0–1，對數映射）</div>
 <ul><li>對數映射：每個八度佔一樣寬度，和鋼琴鍵盤的排列邏輯一致</li>
 <li>五聲音階吸附：把連續音高拉到最近的五聲音，避開不協和音程</li>
 <li>代入預設：2 個八度、中央位置 x=0.5 時 f = 220×2 = 440 Hz</li></ul>
 <div class="worked"><b>代入本頁預設值：</b>最左 220 Hz、最右 880 Hz。切到五聲音階吸附，慢慢橫移會聽到音高一格一格跳。</div>
-<p><b>原理與提出者：</b>Theremin 由俄國物理學家 Lev Termen 1920 年發明，是最早的電子樂器之一，演奏者完全不接觸樂器、靠手與天線的電容變化控制音高音量。本頁攝影機追蹤為亮度差分法，非 MediaPipe/AI 手勢模型，誠實標示。</p></section>
+<p><b>原理與提出者：</b>Theremin 由俄國物理學家 Lev Termen 1920 年發明，是最早的電子樂器之一，演奏者完全不接觸樂器、靠手與天線的電容變化控制音高音量。本頁攝影機追蹤為亮度差分法，非 MediaPipe/AI 手勢模型。</p></section>
 <details class="fold"><summary>教師提問</summary><p>自由滑音和五聲音階吸附，哪個比較像樂器、哪個比較像玩具？為什麼？</p></details>
 <details class="fold"><summary>用 AI 延伸學習（複製 Prompt）</summary>
 <pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩空氣樂器 lab（滑鼠/攝影機差分追蹤控制音高音量）。請介紹 Theremin 的原理與歷史，並比較影像差分追蹤與 AI 手勢辨識（MediaPipe）的差別。</pre>
 <button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
-<section><h2>相關實驗室</h2><div class="smallcards"><section class="smallcard"><h3><a href="synthesizer.html">合成器：波形＋濾波＋ADSR</a></h3><p>空氣樂器的聲音來源。</p></section><section class="smallcard"><h3><a href="chords-scales.html">音階與和弦</a></h3><p>五聲音階為什麼怎麼彈都好聽。</p></section><section class="smallcard"><h3><a href="spatial-audio.html">空間音效</a></h3><p>揮手控制位置，聲音也跟著移動。</p></section></div></section>
+<section><h2>相關實驗室</h2><div class="smallcards"><section class="smallcard"><h3><a href="synthesizer.html">LAB 01 合成器：波形＋濾波＋ADSR</a></h3><p>空氣樂器的聲音來源。</p></section><section class="smallcard"><h3><a href="chords-scales.html">LAB 03 音階與和弦</a></h3><p>五聲音階為什麼怎麼彈都好聽。</p></section><section class="smallcard"><h3><a href="spatial-audio.html">LAB 05 空間音效</a></h3><p>揮手控制位置，聲音也跟著移動。</p></section></div></section>
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
-<footer>CAVEDU Music Playground｜音量先調小，右上角有主音量與緊急停止。</footer>
+<footer>CAVEDU Music Playground｜技術說明：攝影機追蹤為本機亮度差分，非 AI 手勢辨識。音量先調小，右上角有主音量與緊急停止。</footer>
 </main>
 <script src="../assets/lab.js?v=2"></script>
 <script src="../assets/audio.js?v=2"></script>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 作曲：馬可夫鏈｜CAVEDU Music Playground</title>
-<meta name="description" content="用馬可夫鏈統計接龍生成旋律，調溫度看隨機程度，誠實區分統計模型與大模型。">
+<title>LAB 04 AI 作曲：馬可夫鏈｜CAVEDU Music Playground</title>
+<meta name="description" content="用馬可夫鏈統計接龍生成旋律，調溫度看隨機程度，區分統計模型與大模型。">
 <link rel="stylesheet" href="../assets/lab.css"></head><body>
 <a class="skip-link" href="#main">跳到主要內容</a>
 <header class="top"><div class="wrap"><a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>CAVEDU Music Playground</a>
-<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a></nav></div></header>
+<nav aria-label="CAVEDU 系列網站"><a href="https://cavedunissin.github.io/cavedu-steam-playground/">STEAM</a><a href="https://cavedunissin.github.io/cavedu-physical-ai-playground/">Physical AI</a><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/">AI 素養</a><a href="https://cavedunissin.github.io/cavedu-maker-playground/">Maker</a><a href="https://cavedunissin.github.io/cavedu-ai-game-playground/">AI Game</a><a href="https://cavedunissin.github.io/cavedu-music-playground/">Music</a></nav></div></header>
 <main id="main">
 <nav class="crumb"><a href="../index.html">← 回首頁（全部 labs）</a></nav>
 <div class="labhero" style="background:linear-gradient(135deg,#059669 0%,#1e1033 165%)">
@@ -29,7 +29,7 @@
 <div class="verdict" id="verdict"></div>
 <p class="hint">溫度 0% 每次都接最常見的音（無聊但安全），200% 亂接（驚喜但失控）。找找你覺得最好聽的溫度。</p>
 </section>
-<div class="mis"><b>先打破誤解：</b>這頁跑的是 ChatGPT 那種大模型。不是——這是 1906 年的馬可夫鏈，純統計接龍，沒有理解、沒有意圖。誠實標示：示意模型，原理和 LLM 的「預測下一個 token」同源，但規模天差地遠。</div>
+<div class="mis"><b>先打破誤解：</b>這頁跑的是 ChatGPT 那種大模型。不是——這是 1906 年的馬可夫鏈，純統計接龍，沒有理解、沒有意圖。這是示意模型，原理和 LLM 的「預測下一個 token」同源，但規模天差地遠。</div>
 <div class="takeaway">核心重點：馬可夫鏈只記得前一個音，靠轉移機率表接龍。溫度控制機率分布的尖銳程度——LLM 生成文字用的也是同一個溫度旋鈕。</div>
 <section class="formulabox"><h2>📐 重要公式與原理</h2><div class="formula">P(下一個音 | 目前的音)　，　溫度調整：pᵢ^(1/T) 再正規化</div>
 <ul><li>轉移機率：訓練旋律裡，音 A 後面接音 B 的次數 ÷ A 出現總次數</li><li>T &lt; 1（溫度低）：高機率的音更占優勢，輸出保守重複</li><li>T &gt; 1（溫度高）：機率被攤平，冷門接法也常出現，輸出大膽失控</li><li>一階馬可夫鏈只看前 1 個音，所以旋律沒有長期結構、容易繞圈</li></ul>
@@ -40,8 +40,8 @@
 <pre class="prompt" id="prompttext">我在 CAVEDU Music Playground 玩「馬可夫鏈 AI 作曲」lab，可調溫度、長度與訓練旋律。請比較一階馬可夫鏈、n-gram 與 Transformer LLM 在生成序列上的差異，並解釋溫度在三者中扮演的角色。</pre>
 <button class="copybtn" id="copyprompt" type="button">複製 Prompt</button></details>
 <section><h2>相關實驗室</h2><div class="smallcards">
-<section class="smallcard"><h3><a href="chords-scales.html">音階與和弦</a></h3><p>訓練旋律的安全區，就是音階。</p></section>
-<section class="smallcard"><h3><a href="earworm-melody.html">耳蟲旋律</a></h3><p>為什麼有些旋律黏在腦子裡甩不掉？</p></section>
+<section class="smallcard"><h3><a href="chords-scales.html">LAB 03 音階與和弦</a></h3><p>訓練旋律的安全區，就是音階。</p></section>
+<section class="smallcard"><h3><a href="earworm-melody.html">LAB 09 耳蟲旋律</a></h3><p>為什麼有些旋律黏在腦子裡甩不掉？</p></section>
 <section class="smallcard"><h3><a href="https://cavedunissin.github.io/cavedu-ai-literacy-playground/labs/next-token-prediction.html">AI 素養：下一個 token 預測</a></h3><p>同一個概念，換到語言模型那邊看。</p></section>
 </div></section>
 <p class="crumb"><a href="../index.html">← 回首頁看其他 labs</a></p>
